@@ -65,8 +65,19 @@ Editor-helper packages such as Bitmoji 3D and AiPreview agents may appear locall
 ## Submission notes
 
 - New work after 2026-11-10, planned with `npx skills add challengepost/learn-specs --all -y`, built through CLAD + Lens Studio MCP.
-- The contest video must be under 3 minutes and must show Lens Studio Preview.
-- Official write-up is English only. See `devpost/` and, in the contest working folder, `devpost-submission.md`.
+- Official write-up is English only. See `devpost/` for the planning docs and drafts.
+
+## Demo video
+
+A public YouTube demo (under 3 minutes, including a screen recording of the Lens Studio Preview) will be linked here after upload:
+
+- YouTube: _pending public upload — replace this line with the video URL_
+
+## AI use and media credits
+
+This project was planned with the official Devpost Learn `plan-lens` skill pack (documents in `devpost/`) and built in Lens Studio through Snap CLAD and the Lens Studio MCP, with a coding agent (Claude Code). Official Lens Studio templates and the Spectacles Interaction Kit and UI Kit are used as permitted starter tools. No pre-existing project code was imported beyond those templates, kits, and the skill pack.
+
+The contest demo video uses a Meta AI (Muse) synthesized voiceover and original synthesized music and sound effects. It does not include third-party copyrighted music or trademarked material.
 
 ## License and medical disclaimer
 

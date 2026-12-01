@@ -25,6 +25,9 @@ import { CprCoachScoreCardUI } from "./CprCoachScoreCardUI"
 @component
 export class CprCoachMain extends BaseScriptComponent {
   @input debugColliders: boolean = false
+  // DEMO ONLY: auto-plays a paced CPR flow for video capture. Leave off for tests and the shipped lens.
+  @input demoAutoPlay: boolean = false
+
 
   @input @widget(new SliderWidget(100, 120, 1)) bpm: number = 110
   @input @widget(new SliderWidget(1, 30, 1)) cycleLength: number = 10
@@ -86,6 +89,55 @@ export class CprCoachMain extends BaseScriptComponent {
     this.state.setPhase("IDLE")
     if (this.debugColliders) this.setColliderDebugAll(this.getSceneObject(), true)
     this.started = true
+    if (this.demoAutoPlay) this.beginDemoPlayback()
+  }
+
+  // ---- Demo auto-play (video capture only; not used by scored LEAF tests) ----
+
+  private demoRunning = false
+
+  beginDemoPlayback(): void {
+    if (this.demoRunning || !this.started) return
+    this.demoRunning = true
+    print("[CprCoach] DEMO AUTO-PLAY — video capture only, not a scored test")
+    this.after(2.0, () => {
+      const plane = this.placement.placementPlane
+      const p = plane ? plane.getTransform().getWorldPosition() : new vec3(-7, -22, -85)
+      this.placeChestAt(p)
+      this.after(2.5, () => {
+        this.start()
+        this.after(2.5, () => this.demoCompressions())
+      })
+    })
+  }
+
+  private demoCompressions(): void {
+    const slowSec = 0.8
+    const beatSec = 60 / Math.max(1, this.bpm)
+    let i = 0
+    const step = () => {
+      if (this.state.getPhase() !== "CPR") return
+      this.compress()
+      print("[CprCoach] DEMO compress " + (i + 1) + " rate=" + Math.round(this.state.getRateBpm()) + " reminder=" + this.isSwitchReminderVisible())
+      i++
+      if (i < 2) this.after(slowSec, step)
+      else if (i < 10) this.after(beatSec, step)
+      else {
+        this.reminderUntil = getTime() + 5
+        this.after(4.0, () => {
+          if (this.state.getPhase() === "CPR") this.stop()
+          print("[CprCoach] DEMO AUTO-PLAY complete")
+          this.demoRunning = false
+        })
+      }
+    }
+    step()
+  }
+
+  private after(sec: number, fn: () => void): void {
+    const ev = this.createEvent("DelayedCallbackEvent") as DelayedCallbackEvent
+    ev.bind(fn)
+    ev.reset(sec)
   }
 
   // ---- Actions (same paths the pinch handlers use; LEAF calls these directly) ----
