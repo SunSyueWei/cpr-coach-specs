@@ -69,15 +69,18 @@ Editor-helper packages such as Bitmoji 3D and AiPreview agents may appear locall
 
 ## Demo video
 
-A public YouTube demo (under 3 minutes, including a screen recording of the Lens Studio Preview) will be linked here after upload:
+Public YouTube demo (1:51, under 3 minutes), including a screen recording of the Lens Studio Preview:
 
-- YouTube: _pending public upload — replace this line with the video URL_
+- Video: https://youtu.be/EIoqO9MZqEM
+- Thumbnail: https://i.ytimg.com/vi/EIoqO9MZqEM/hqdefault.jpg
+
+[![CPR Coach demo](https://i.ytimg.com/vi/EIoqO9MZqEM/hqdefault.jpg)](https://youtu.be/EIoqO9MZqEM)
 
 ## AI use and media credits
 
 This project was planned with the official Devpost Learn `plan-lens` skill pack (documents in `devpost/`) and built in Lens Studio through Snap CLAD and the Lens Studio MCP, with a coding agent (Claude Code). Official Lens Studio templates and the Spectacles Interaction Kit and UI Kit are used as permitted starter tools. No pre-existing project code was imported beyond those templates, kits, and the skill pack.
 
-The contest demo video uses a Meta AI (Muse) synthesized voiceover and original synthesized music and sound effects. It does not include third-party copyrighted music or trademarked material.
+The contest demo video uses a Meta AI (Muse) synthesized voiceover. The music and sound effects were synthesized in code. It does not include third-party copyrighted music or trademarked material.
 
 ## License and medical disclaimer
 
