@@ -651,6 +651,9 @@ export function makeFixedFrame(host: SceneObject): Frame {
   frame.allowScaling = false
   frame.allowTranslation = false
   frame.onInitialized.add(() => {
+    // Authored @input defaults (_allowScaling = true) can re-apply during init; re-assert after it.
+    frame.allowScaling = false
+    frame.allowTranslation = false
     const manip = host.getComponent(InteractableManipulation.getTypeName()) as InteractableManipulation | null
     if (manip && !isNull(manip)) {
       manip.setCanTranslate(false)

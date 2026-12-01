@@ -151,6 +151,8 @@ export class CprCoachMain extends BaseScriptComponent {
     this.beat.stop()
     this.reminderUntil = -1
     this.chestVisuals.setTargetVisible(false)
+    // The score card sits right over the chest marker; its cyan outline otherwise pokes out at the card's edges.
+    this.chestVisuals.setMarkerVisible(false)
     this.hudUI.setSwitchRescuerVisible(false)
     this.hudUI.setArrow(false, vec3.zero(), 0)
     this.hudUI.setHudVisible(false)
