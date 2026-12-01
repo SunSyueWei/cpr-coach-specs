@@ -14,12 +14,21 @@ import {
   obj,
   TextRole
 } from "./UIKitHelpers"
+import {rateBand} from "./CprCoachState"
 
 const VIEW_DISTANCE_CM = 80
 const GREEN = new vec4(0.55, 1, 0.6, 1)
-const RED = new vec4(1, 0.45, 0.45, 1)
+const AMBER = new vec4(1, 0.8, 0.4, 1)
 const CYAN = new vec4(0.6, 0.95, 1, 1)
 const LIGHT = new vec4(0.85, 0.9, 0.9, 1)
+
+// Coaching note per rate band (training feedback only, not a medical assessment).
+const NOTES = {
+  none: "Too few compressions to measure a rate",
+  slow: "Push faster - aim for 100-120 per minute",
+  good: "Great pace - inside 100-120 per minute",
+  fast: "Slow down a little - aim for 100-120 per minute"
+}
 
 type ScoreData = {avgRateBpm: number; count: number; elapsedSec: number}
 
@@ -50,6 +59,8 @@ export class CprCoachScoreCardUI extends BaseScriptComponent {
   private rateText: Text | null = null
   private countText: Text | null = null
   private timeText: Text | null = null
+  private noteText: Text | null = null
+  private avgRate = 0
   private lines: string[] = ["Average rate: -- bpm", "Compressions: 0", "Time: 0:00"]
 
   onAwake(): void {
@@ -83,6 +94,7 @@ export class CprCoachScoreCardUI extends BaseScriptComponent {
   showScoreCard(data: {avgRateBpm: number; count: number; elapsedSec: number}, worldPos: vec3, faceToward: vec3): void {
     if (!this.root) return
     this.lines = this.format(data)
+    this.avgRate = data.avgRateBpm
     this.applyLines()
     const t = this.root.getTransform()
     t.setWorldPosition(worldPos)
@@ -119,6 +131,9 @@ export class CprCoachScoreCardUI extends BaseScriptComponent {
     if (this.rateText) this.rateText.text = this.lines[0]
     if (this.countText) this.countText.text = this.lines[1]
     if (this.timeText) this.timeText.text = this.lines[2]
+    const band = rateBand(this.avgRate)
+    if (this.rateText) this.rateText.textFill.color = band === "good" ? GREEN : band === "none" ? LIGHT : AMBER
+    if (this.noteText) this.noteText.text = NOTES[band]
   }
 
   private text(parent: SceneObject, value: string, role: TextRole, w: number, h: number, color: vec4): Text {
@@ -128,15 +143,16 @@ export class CprCoachScoreCardUI extends BaseScriptComponent {
   }
 
   private build(host: SceneObject, w: number, h: number, trophy: Texture | null): void {
-    const col = flexColumn(host, w, h, {gap: 0.8, padY: 0.5, justify: FlexJustify.Center, align: FlexAlign.Center})
+    const col = flexColumn(host, w, h, {gap: 0.6, padY: 0.5, justify: FlexJustify.Center, align: FlexAlign.Center})
 
     const header = flexRow(col, w, 3.6, {gap: 1, justify: FlexJustify.Center, align: FlexAlign.Center})
     if (trophy) addRowText(header, "", "Body", 3, 3, "center", trophy).leadingIconSize = 2.6
     this.text(header, "Session complete", "Title2", 18, 3.6, GREEN)
 
-    this.rateText = this.text(col, this.lines[0], "Headline1", w, 2.8, RED)
-    this.countText = this.text(col, this.lines[1], "Headline1", w, 2.8, CYAN)
-    this.timeText = this.text(col, this.lines[2], "Headline1", w, 2.8, CYAN)
+    this.rateText = this.text(col, this.lines[0], "Title2", w, 3, LIGHT)
+    this.noteText = this.text(col, NOTES.none, "Headline2", w, 2.2, LIGHT)
+    this.countText = this.text(col, this.lines[1], "Title2", w, 3, CYAN)
+    this.timeText = this.text(col, this.lines[2], "Title2", w, 3, CYAN)
     this.text(col, "Training stand-in - not medical certification", "Caption", w, 2, LIGHT)
   }
 

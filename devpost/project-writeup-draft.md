@@ -12,7 +12,7 @@ Phone metronome apps pull your eyes and one hand off the patient. Tape on a mani
 - **Start.** A mid-sternum target (8–10 cm) appears on the marker and a 110 bpm visual ring plus click begins.
 - **Compress.** Each pinch on the target is a compression. The rate and count sit beside the chest, in view while you look down. A 5–6 cm depth range is coached as a labeled stand-in; the preview cannot sense force.
 - **Switch.** After a cycle (30 compressions in the real protocol; a shortened 10-compression cycle in preview) a reminder appears on or near the chest.
-- **Stop or finish.** The beat hides. A score card in front of you shows rate, count, and time.
+- **Stop or finish.** The beat hides. A score card in front of you shows average rate, count, and time. The rate turns green inside 100–120 per minute and amber outside it, with a one-line note ("Great pace", "Push faster", "Slow down a little"). The live rate beside the chest uses the same colors.
 
 Before Start, nothing but placement and Start is shown. That is deliberate: a cue that never turns off stops working.
 
@@ -28,7 +28,7 @@ SPECS has a narrow field of view. A stats panel 15 cm off a centered chest can c
 
 ## Accomplishments
 
-A complete onboarding-to-score-card loop is authored in the scene at real-world scale, with five done criteria written for LEAF (`Assets/Tests/CprCoachLeafScenarios.ts`). Audio cues (beat, tap, buttons, switch chime, session complete) are in the project. The design brief is approved and the repo carries the planning `devpost/` folder required by the hackathon.
+A complete onboarding-to-score-card loop is authored in the scene at real-world scale, with all five done criteria covered by six LEAF scenarios (`Assets/Tests/`, one file per criterion), and all six pass in the Lens Studio preview. Audio cues (beat, tap, buttons, switch chime, session complete) are in the project. The design brief is approved and the repo carries the planning `devpost/` folder required by the hackathon.
 
 ## What I learned
 
@@ -36,7 +36,7 @@ Good AR for this task is mostly about when to show nothing, and about placing nu
 
 ## What's next
 
-Run and report the five LEAF scenarios in preview after the LEAF plugin is trusted, then try the loop on SPECS with trainers. Spots that persist between sessions, and real depth sensing, stay out of scope until they can be shown honestly.
+Run the same LEAF scenarios on a SPECS device (they have only run in preview so far), then try the loop with CPR trainers. Spots that persist between sessions, and real depth sensing, stay out of scope until they can be shown honestly.
 
 ## Built with
 

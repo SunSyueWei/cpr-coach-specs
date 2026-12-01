@@ -80,3 +80,10 @@ export class CprCoachState {
     return span > 0 ? ((last - first) * 60) / span : 0;
   }
 }
+
+// Coached target band (AHA 100–120 compressions/min). 0 = no rate yet.
+export type RateBand = "none" | "slow" | "good" | "fast";
+export function rateBand(bpm: number): RateBand {
+  if (!(bpm > 0)) return "none";
+  return bpm < 100 ? "slow" : bpm > 120 ? "fast" : "good";
+}

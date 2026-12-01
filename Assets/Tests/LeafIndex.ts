@@ -1,13 +1,11 @@
 import {scenariosIndex} from "Leaf.lspkg/Scenarios/decorator/ScenarioIndexDecorator"
 import {ScenarioMetadata} from "Leaf.lspkg/Scenarios/scenario/ScenarioMetadata"
-import {
-  DC1StartShowsTargetAndBeat,
-  DC2RateAndCount,
-  DC3SwitchRescuerReminder,
-  DC4StopShowsScoreCard,
-  DC4bCycleEndShowsScoreCard,
-  DC5BeforeStartOnlySetup,
-} from "./CprCoachLeafScenarios"
+import {DC1StartShowsTargetAndBeat} from "./DC1StartShowsTargetAndBeat"
+import {DC2RateAndCount} from "./DC2RateAndCount"
+import {DC3SwitchRescuerReminder} from "./DC3SwitchRescuerReminder"
+import {DC4StopShowsScoreCard} from "./DC4StopShowsScoreCard"
+import {DC4bCycleEndShowsScoreCard} from "./DC4bCycleEndShowsScoreCard"
+import {DC5BeforeStartOnlySetup} from "./DC5BeforeStartOnlySetup"
 
 @component
 export class LeafIndex extends BaseScriptComponent {

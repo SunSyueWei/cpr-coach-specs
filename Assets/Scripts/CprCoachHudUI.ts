@@ -20,11 +20,20 @@ import {
   roleSize,
   TextRole
 } from "./UIKitHelpers"
+import {rateBand} from "./CprCoachState"
 
 const VIEW_DISTANCE_CM = 85
 const WHITE = new vec4(1, 1, 1, 1)
 const LIGHT_CYAN = new vec4(0.6, 0.95, 1, 1)
 const SOFT_RED = new vec4(1, 0.45, 0.45, 1)
+const GOOD_GREEN = new vec4(0.55, 1, 0.6, 1)
+const AMBER = new vec4(1, 0.8, 0.4, 1)
+
+// Light colors only (additive display): green inside 100–120 bpm, amber outside, red before any rate.
+function rateColor(bpm: number): vec4 {
+  const b = rateBand(bpm)
+  return b === "good" ? GOOD_GREEN : b === "none" ? SOFT_RED : AMBER
+}
 const CAPTION = "Depth 5–6 cm (coached range, stand-in)"
 
 function findByName(name: string): SceneObject | null {
@@ -104,6 +113,7 @@ export class CprCoachHudUI extends BaseScriptComponent {
   private countText: Text | null = null
   private timeText: Text | null = null
   private rateValue = formatRate(0)
+  private rateBpm = 0
   private countValue = "0"
   private timeValue = formatTime(0)
 
@@ -160,7 +170,11 @@ export class CprCoachHudUI extends BaseScriptComponent {
 
   setRate(bpm: number): void {
     this.rateValue = formatRate(bpm)
-    if (this.rateText) this.rateText.text = this.rateValue
+    this.rateBpm = bpm
+    if (this.rateText) {
+      this.rateText.text = this.rateValue
+      this.rateText.textFill.color = rateColor(bpm)
+    }
   }
 
   setCount(count: number): void {
@@ -242,7 +256,7 @@ export class CprCoachHudUI extends BaseScriptComponent {
         applyTextRole(t, "Title1", VIEW_DISTANCE_CM)
         return t
       }
-      this.rateText = row("Rate", icons.rate, this.rateValue, SOFT_RED)
+      this.rateText = row("Rate", icons.rate, this.rateValue, rateColor(this.rateBpm))
       this.countText = row("Count", icons.count, this.countValue, WHITE)
       this.timeText = row("Time", icons.time, this.timeValue, WHITE)
       const cap = addColumnText(col, CAPTION, "Caption", w, h - 3 * rowH - 1.2, "left", icons.depth)

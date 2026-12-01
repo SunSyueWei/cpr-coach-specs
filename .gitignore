@@ -53,3 +53,6 @@ PluginsUserPreferences/
 Workspaces/
 *.esproj.*.lock
 Base Template 2/
+
+# Added by Lens Studio (LEAF plugin)
+leaf_plugin_settings.json

@@ -16,7 +16,7 @@ Record in Lens Studio Interactive Preview (Device: SPECS 27). Use WASD to move, 
 7. Continue to the preview-shortened cycle (10 compressions, standing in for 30). The switch-rescuer reminder appears on or near the chest, with the chime (done criterion 3).
 
 ## Score card and close (1:50–2:35)
-8. Pinch Stop. The beat hides. The score card appears about 80 cm in front, slightly below eye level, with rate, count, and time, in light readable type (done criterion 4).
+8. Pinch Stop. The beat hides. The score card appears about 80 cm in front, slightly below eye level, with rate, count, and time, in light readable type (done criterion 4). Point out the rate color (green inside 100–120, amber outside) and the one-line coaching note.
 9. Optional 3–4 second glance at the After-the-build questions: it uses what you look at, it lives in the world at real size, it leaves your hands free.
 
 ## End card (2:35–2:50)
