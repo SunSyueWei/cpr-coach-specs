@@ -1,0 +1,65 @@
+- !<AssetImportMetadata/0ec5deac-f7a3-48a0-b275-a1fee7ccdf17>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 43823949-b405-4afb-815b-b4f235be4a70
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 43823949-b405-4afb-815b-b4f235be4a70
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> f11dba96-7269-4183-9abb-d88560d89c6e
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/f11dba96-7269-4183-9abb-d88560d89c6e>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: dd353b93-08ad-4f0c-b303-090ae2be0c51
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    beatAudio: false
+    beatVolume: false
+    chimeAudio: false
+    clickAudio: false
+    completeAudio: false
+    sfxVolume: false
+    tapAudio: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - beatVolume: 0.800000
+      sfxVolume: 0.600000
+      beatAudio: !<reference.AudioComponent> 00000000-0000-0000-0000-000000000000
+      tapAudio: !<reference.AudioComponent> 00000000-0000-0000-0000-000000000000
+      clickAudio: !<reference.AudioComponent> 00000000-0000-0000-0000-000000000000
+      chimeAudio: !<reference.AudioComponent> 00000000-0000-0000-0000-000000000000
+      completeAudio: !<reference.AudioComponent> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input float beatVolume = 0.8 {"widget":"slider", "min":0, "max":1, "step":0.05}'
+    - '// @input float sfxVolume = 0.6 {"widget":"slider", "min":0, "max":1, "step":0.05}'
+    - // @input Component.AudioComponent beatAudio
+    - // @input Component.AudioComponent tapAudio
+    - // @input Component.AudioComponent clickAudio
+    - // @input Component.AudioComponent chimeAudio
+    - // @input Component.AudioComponent completeAudio

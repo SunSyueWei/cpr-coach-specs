@@ -1,0 +1,1 @@
+{"path": "/Users/ezrasun/Projects/cpr-coach-specs/Assets/Scripts/CprCoachState.ts", "role": "Plain TS CPR session state: phase, compression timestamps, rolling/average rate, count, elapsed, cycle detection; no scene access", "inputs": [], "exports": ["CprCoachState", "CprPhase", "CompressResult"], "concerns": "none"}

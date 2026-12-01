@@ -1,0 +1,45 @@
+{
+  "step": "bootstrap-scripts",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "Followed wiring_manifest exactly; explicit_defaults was empty, and read-back confirmed in-code scalar defaults serialized correctly (bpm 110, cycleLength 10, maxCycles 3, rateWindow 5, reminderSec 3, beatVolume 0.8, sfxVolume 0.6, ringMaxDiameterCm 20, targetDiameterCm 9, markerSizeCm 35x50).",
+    "Assets/Materials/CprCoachUnlit.mat created via UnlitMaterialPreset; twoSided=true read back true; baseColor white (already the preset default, so listed in unconfirmed).",
+    "All 12 script-component and AudioComponent refs (Main.placement/chestVisuals/beat/audio/setupUI/hudUI/scoreCardUI, AudioController.beat/tap/click/chime/completeAudio) were wired via scene-graphql setProperty REFERENCE with a string UUID. The 19 SceneObject and Material refs were wired via VirtualScene modify. All 31 were read back non-null.",
+    "Placement: edit-time GetBoundingBox has no bounds for the UI surfaces or PlacementPlane, because their visuals are built at runtime. Placement was therefore judged from the planned/authored transforms plus 2 runtime captures (front and isometric). Idle state matches intent: the placement panel at (0,10,-100) sits above the grid at y=-22, with no beat, target or score card. This is not an AABB-measured verdict.",
+    "Runtime log: 9 info lines '[CprCoachSetupUI/HudUI] icon missing, text-only fallback: ../Icons/<name>.png', although Assets/Icons/*.png exist on disk. UI renders text-only. This belongs to the ui/icon step (requireAsset path or asset import); hand to audit-runtime.",
+    "No wire-time colliders: PlacementPlane and ChestTarget colliders are created at runtime by their controllers (manifest note), so there is nothing for refit to size."
+  ],
+  "retries": 0,
+  "applies_used": 2,
+  "wired_inputs": [
+    "CprCoachMain.placement", "CprCoachMain.chestVisuals", "CprCoachMain.beat", "CprCoachMain.audio", "CprCoachMain.setupUI", "CprCoachMain.hudUI", "CprCoachMain.scoreCardUI", "CprCoachMain.chestAnchor", "CprCoachMain.cameraObject",
+    "CprCoachPlacementController.placementPlane", "CprCoachPlacementController.baseMaterial",
+    "CprCoachChestVisuals.chestMarker", "CprCoachChestVisuals.chestTarget", "CprCoachChestVisuals.baseMaterial",
+    "CprCoachBeatController.baseMaterial",
+    "CprCoachAudioController.beatAudio", "CprCoachAudioController.tapAudio", "CprCoachAudioController.clickAudio", "CprCoachAudioController.chimeAudio", "CprCoachAudioController.completeAudio",
+    "CprCoachSetupUI.setupPlacementPanel", "CprCoachSetupUI.setupStartButton",
+    "CprCoachHudUI.hudStatsPanel", "CprCoachHudUI.hudStopButton", "CprCoachHudUI.hudSwitchRescuerPopup", "CprCoachHudUI.hudOffViewArrow", "CprCoachHudUI.cameraObject",
+    "CprCoachScoreCardUI.scoreCard"
+  ],
+  "apply_errors": [],
+  "placement": {"overlaps": [], "containment_violations": [], "viewport_escapes": []},
+  "synckit_hygiene": null,
+  "project_saved": true,
+  "runtime_log_status": "clean",
+  "created_roots": [
+    {"name": "PlacementController", "id": "9f28f27a-1794-42bd-a718-a0bead1b9571", "path": "CprCoachRoot/PlacementController", "component": "CprCoachPlacementController 6acc48cb-dee8-429f-b066-717514aa9e0c"},
+    {"name": "AudioController", "id": "5c77124a-683c-456d-915d-fbf32a5aba1a", "path": "CprCoachRoot/AudioController", "component": "CprCoachAudioController dc5006ac-2040-4bb1-9ad5-0dde8c51d49f + 5 AudioComponents"},
+    {"name": "PlacementPlane", "id": "5e6c21fe-ef47-4831-af27-d2c6ce66ad27", "path": "CprCoachRoot/PlacementPlane", "position": [0, -22, -85]},
+    {"name": "ChestAnchor", "id": "0ab30fc1-c625-4785-9e67-bb4ae4c61b2d", "path": "CprCoachRoot/ChestAnchor", "position": [-7, -22, -85], "component": "CprCoachChestVisuals ee3dfe6b-c53f-4bac-9108-9b0b31cf4ca4"},
+    {"name": "ChestMarker", "id": "84480c21-3a55-423c-85ce-86902941f0ef", "path": "CprCoachRoot/ChestAnchor/ChestMarker"},
+    {"name": "ChestTarget", "id": "f3bce262-a3ba-4b9d-a6b4-b1d760cc0ef1", "path": "CprCoachRoot/ChestAnchor/ChestTarget"},
+    {"name": "BeatRings", "id": "fdc9da45-ebed-43ad-89e6-2a3b53948f15", "path": "CprCoachRoot/ChestAnchor/BeatRings", "component": "CprCoachBeatController 46c6b6ba-8548-4bba-bb57-50739d76f464"},
+    {"name": "CprCoachRoot (Main attached)", "id": "77e00b75-14fa-4387-bc67-a0dd4af68e07", "component": "CprCoachMain 74d08286-fad6-4282-96eb-9ca9849aaeff"},
+    {"name": "CprCoachUnlit.mat", "id": "db48f134-0375-49b7-af28-54484c86a638", "path": "Assets/Materials/CprCoachUnlit.mat"}
+  ],
+  "screenshot_paths": [
+    "/Users/ezrasun/.claude/projects/-Users-ezrasun-Projects-cpr-coach-specs/74a405ff-155a-46c1-b8ce-09e7c5a7c3de/tool-results/mcp-lens-studio-blob-1796095610214-1y3e3j.jpg",
+    "/Users/ezrasun/.claude/projects/-Users-ezrasun-Projects-cpr-coach-specs/74a405ff-155a-46c1-b8ce-09e7c5a7c3de/tool-results/mcp-lens-studio-blob-1796095616399-u58sjy.jpg"
+  ]
+}

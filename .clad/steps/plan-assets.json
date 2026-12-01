@@ -1,0 +1,43 @@
+{
+  "step": "plan-assets",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "is_authorized=unknown (treated as signed out): AI-generated models, images, and RSG tokens are unavailable until sign-in; no generated images or AI/voice features planned.",
+    "No generated mesh assets: chest-marker outline (~35x50 cm), 9 cm chest target disc, and 20 cm beat rings are flat outlines/discs/rings, built procedurally (MeshBuilder/primitives) by scripts per orchestrator note.",
+    "No background music: utility/training lens with a 110 bpm metronome click as the core cue; music would compete with the beat."
+  ],
+  "retries": 0,
+  "tier": "interactive",
+  "theme": {
+    "style": "clean, minimal, medical-training, high-contrast light outlines",
+    "palette": "bright white and light cyan outlines, soft red accents for heart/beat, light green for success; no dark fills (additive display)",
+    "mood": "calm, focused, reassuring"
+  },
+  "assets": [
+    { "type": "sfx", "name": "BeatClick", "description": "short crisp woodblock metronome tick, dry, under 80 ms, clearly audible at 110 bpm without fatigue" },
+    { "type": "sfx", "name": "CompressionTap", "description": "soft short muted tap confirming a registered compression, quieter and lower than the metronome tick, under 60 ms" },
+    { "type": "sfx", "name": "ButtonClick", "description": "short clean UI click for Start and Stop buttons" },
+    { "type": "sfx", "name": "SwitchRescuerChime", "description": "two-note gentle attention chime, rising, about 0.6 s, distinct from the metronome tick" },
+    { "type": "sfx", "name": "SessionComplete", "description": "calm warm three-note resolving chime marking end of session, about 1.2 s" },
+    { "type": "icon", "name": "play_arrow", "description": "Start CPR button icon" },
+    { "type": "icon", "name": "stop", "description": "Stop CPR button icon" },
+    { "type": "icon", "name": "touch_app", "description": "pinch to place the chest marker hint" },
+    { "type": "icon", "name": "favorite", "description": "rate (bpm) readout icon" },
+    { "type": "icon", "name": "tag", "description": "compression count readout icon" },
+    { "type": "icon", "name": "timer", "description": "elapsed time readout icon" },
+    { "type": "icon", "name": "straighten", "description": "depth 5-6 cm coached range cue icon" },
+    { "type": "icon", "name": "swap_horiz", "description": "switch rescuer reminder icon" },
+    { "type": "icon", "name": "emoji_events", "description": "score card header icon" },
+    { "type": "icon", "name": "arrow_downward", "description": "out-of-view arrow pointing back toward the chest" },
+    { "type": "ui", "name": "CprCoachUI", "description": "Placement hint + Start button, rate/count/time/depth HUD panel with Stop button, switch-rescuer popup, end-of-session score card, off-view chest arrow", "elements": [
+      { "element": "hud-panel", "name": "placementPanel", "description": "Instruction card shown before placement/Start: pinch a table or floor to place the chest stand-in; labels stand-in clearly", "labels": ["Pinch a table or floor to place the chest (stand-in)", "Chest placed - pinch Start"], "container": "frame" },
+      { "element": "button", "name": "startButton", "description": "Primary ~8 cm Start button beside the placed chest marker, with play icon; hidden once pressed", "labels": ["Start"], "container": "frame" },
+      { "element": "hud-panel", "name": "statsPanel", "description": "~12x8 cm panel beside chest during CPR, text >= 2 cm: rate bpm, compression count, elapsed time, depth coached-range cue labeled stand-in", "labels": ["Rate", "120 bpm", "Count", "999", "Time", "99:59", "Depth 5-6 cm (coached, stand-in)"], "container": "frame" },
+      { "element": "button", "name": "stopButton", "description": "~8 cm Stop button beside the stats panel during CPR, with stop icon", "labels": ["Stop"], "container": "frame" },
+      { "element": "dialog", "name": "switchRescuerPopup", "description": "~15x6 cm reminder just above the chest target, appears after a cycle, auto-hides after ~3 s, starts hidden", "labels": ["Switch rescuers now"], "container": "frame" },
+      { "element": "dialog", "name": "scoreCard", "description": "~30x20 cm end-of-session card at ~80 cm, slightly below eye level: average rate, total compressions, elapsed time, stand-in disclaimer; starts hidden", "labels": ["Session complete", "Average rate: 120 bpm", "Compressions: 999", "Time: 99:59", "Training stand-in - not medical certification"], "container": "frame" },
+      { "element": "hud-panel", "name": "offViewArrow", "description": "Small arrow indicator pointing back toward the chest when it leaves view; starts hidden", "labels": ["Chest"], "container": "none" }
+    ]}
+  ]
+}

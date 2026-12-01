@@ -1,0 +1,56 @@
+- !<AssetImportMetadata/b4246284-d71c-4d2b-bed8-a680dcb7169c>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 6be74f3b-1148-4141-951d-828741b0c7e7
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 6be74f3b-1148-4141-951d-828741b0c7e7
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> c8899895-6672-4181-91ce-469e6ed2db7a
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/c8899895-6672-4181-91ce-469e6ed2db7a>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: eedabccb-9178-445a-b017-c2018899d191
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    placementInnerSize: false
+    setupPlacementPanel: false
+    setupStartButton: false
+    startButtonSize: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - setupPlacementPanel: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      setupStartButton: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      placementInnerSize: !<Vec2> {x: 26.000000, y: 8.000000}
+      startButtonSize: !<Vec2> {x: 9.000000, y: 4.500000}
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input SceneObject setupPlacementPanel
+    - // @input SceneObject setupStartButton
+    - "// @input vec2 placementInnerSize = {26,8}"
+    - "// @input vec2 startButtonSize = {9,4.5}"

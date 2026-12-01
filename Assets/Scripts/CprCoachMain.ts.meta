@@ -1,0 +1,89 @@
+- !<AssetImportMetadata/f9e34dd9-6cde-4531-a62c-c9af31cf9839>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> d87a1565-1230-4e86-aacb-5c4ddda0cd06
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> d87a1565-1230-4e86-aacb-5c4ddda0cd06
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> f3d9b037-ed5b-44a0-8571-9eab4024d30a
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/f3d9b037-ed5b-44a0-8571-9eab4024d30a>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 8d6955fb-78e3-476f-a711-7b37dc084680
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    audio: false
+    beat: false
+    bpm: false
+    cameraObject: false
+    chestAnchor: false
+    chestVisuals: false
+    cycleLength: false
+    debugColliders: false
+    hudUI: false
+    maxCycles: false
+    placement: false
+    rateWindow: false
+    reminderSec: false
+    scoreCardUI: false
+    setupUI: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - debugColliders: false
+      bpm: !<float> 110.000000
+      cycleLength: !<float> 10.000000
+      maxCycles: !<float> 3.000000
+      rateWindow: !<float> 5.000000
+      reminderSec: !<float> 3.000000
+      placement: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      chestVisuals: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      beat: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+      audio: !<MappingBased.AssignableType_4> 00000000-0000-0000-0000-000000000000
+      setupUI: !<MappingBased.AssignableType_5> 00000000-0000-0000-0000-000000000000
+      hudUI: !<MappingBased.AssignableType_6> 00000000-0000-0000-0000-000000000000
+      scoreCardUI: !<MappingBased.AssignableType_7> 00000000-0000-0000-0000-000000000000
+      chestAnchor: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      cameraObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input bool debugColliders
+    - '// @input float bpm = 110 {"widget":"slider", "min":100, "max":120, "step":1}'
+    - '// @input float cycleLength = 10 {"widget":"slider", "min":1, "max":30, "step":1}'
+    - '// @input float maxCycles = 3 {"hint":"0 = only Stop ends the session", "widget":"slider", "min":0, "max":10, "step":1}'
+    - '// @input float rateWindow = 5 {"widget":"slider", "min":2, "max":10, "step":1}'
+    - '// @input float reminderSec = 3 {"widget":"slider", "min":1, "max":6, "step":0.5}'
+    - // @input AssignableType_1 placement
+    - // @input AssignableType_2 chestVisuals
+    - // @input AssignableType_3 beat
+    - // @input AssignableType_4 audio
+    - // @input AssignableType_5 setupUI
+    - // @input AssignableType_6 hudUI
+    - // @input AssignableType_7 scoreCardUI
+    - // @input SceneObject chestAnchor
+    - // @input SceneObject cameraObject

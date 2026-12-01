@@ -1,0 +1,34 @@
+{
+  "step": "bootstrap-ui",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "ThemeManager already existed as first root (id e4cc465d-cc83-42cf-9600-a1d7f6590e11, _theme=System3); reused, not re-created.",
+    "UI ScriptComponents placed on always-enabled controller 'CprCoachRoot/CprCoachUI', not on the surface roots, because the modules toggle their surface roots' enabled flag (a script on a disabled root would lose events).",
+    "No ImageMaterial created: no module calls addIcon/Component.Image (icons via ElementContent.leadingIcon); only requireAsset calls are Icons/*.png textures.",
+    "SceneObject @inputs (setupPlacementPanel, setupStartButton, hudStatsPanel, hudStopButton, hudSwitchRescuerPopup, hudOffViewArrow, cameraObject, scoreCard) left null for bootstrap-scripts to wire (needs recompile + second apply). Camera is named 'Camera Object', so HudUI's name fallback 'Camera' will miss: wire cameraObject explicitly.",
+    "Project not saved, per the orchestrator's explicit 'do not save' instruction; bootstrap-scripts owns the save."
+  ],
+  "retries": 0,
+  "applies_used": 1,
+  "created_roots": [
+    {"name": "CprCoachRoot", "id": "77e00b75-14fa-4387-bc67-a0dd4af68e07", "path": "CprCoachRoot"},
+    {"name": "CprCoachUI", "id": "68771bbd-b2da-4716-822f-7befdb305ca0", "path": "CprCoachRoot/CprCoachUI"},
+    {"name": "SetupPlacementPanel", "id": "afb2d0b7-d944-4480-8cc8-686d650451f1", "path": "CprCoachRoot/CprCoachUI/SetupPlacementPanel", "position": [0, 10, -100]},
+    {"name": "SetupStartButton", "id": "68534ccf-72b6-4d4b-9f90-33b494c657f6", "path": "CprCoachRoot/CprCoachUI/SetupStartButton", "position": [9, -9, -85]},
+    {"name": "HudStatsPanel", "id": "3baabaa9-c5e0-49a7-8317-7dafc73f0083", "path": "CprCoachRoot/CprCoachUI/HudStatsPanel", "position": [9, -9, -85]},
+    {"name": "HudStopButton", "id": "c384c7b6-ade9-4efd-a90d-25f0390c514a", "path": "CprCoachRoot/CprCoachUI/HudStopButton", "position": [9, 8, -85]},
+    {"name": "HudSwitchRescuerPopup", "id": "0d04f220-95fc-4489-9a89-6b1d14d4607d", "path": "CprCoachRoot/CprCoachUI/HudSwitchRescuerPopup", "position": [-7, -10, -81]},
+    {"name": "HudOffViewArrow", "id": "85375617-62b5-4575-a875-476afe7bfa4e", "path": "CprCoachRoot/CprCoachUI/HudOffViewArrow", "position": [0, -20, -60]},
+    {"name": "ScoreCard", "id": "507d8448-5596-4657-a944-c260ac540837", "path": "CprCoachRoot/CprCoachUI/ScoreCard", "position": [0, -15, -80]},
+    {"name": "ThemeManager", "id": "e4cc465d-cc83-42cf-9600-a1d7f6590e11", "path": "ThemeManager", "note": "pre-existing, reused"}
+  ],
+  "apply_errors": [],
+  "ui_components_attached": [
+    {"script": "CprCoachSetupUI", "object": "CprCoachRoot/CprCoachUI", "component_id": "62bd0280-b5de-49b0-9e78-b6d9792e28a8"},
+    {"script": "CprCoachHudUI", "object": "CprCoachRoot/CprCoachUI", "component_id": "1defab31-da1c-434a-bd1b-cc3ee2c11074"},
+    {"script": "CprCoachScoreCardUI", "object": "CprCoachRoot/CprCoachUI", "component_id": "041447d6-5822-4067-8962-a9331cf9ec3f"}
+  ],
+  "created_assets": [],
+  "screenshot_paths": []
+}

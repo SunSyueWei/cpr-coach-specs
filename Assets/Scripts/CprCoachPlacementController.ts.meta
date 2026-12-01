@@ -1,0 +1,56 @@
+- !<AssetImportMetadata/8ec19650-f70e-4c68-b5b8-e423209d5eec>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 86bbf73a-2ad9-4d1e-9020-a54d359d869a
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 86bbf73a-2ad9-4d1e-9020-a54d359d869a
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 9e2ad5eb-7534-4cae-8249-12867156e85c
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/9e2ad5eb-7534-4cae-8249-12867156e85c>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 7c02f345-83fb-4c26-850d-daf246a0d144
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    baseMaterial: false
+    gridColor: false
+    placementPlane: false
+    useWorldQuery: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - placementPlane: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      useWorldQuery: true
+      gridColor: !<Vec4> {x: 0.750000, y: 0.850000, z: 0.900000, w: 0.350000}
+      baseMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input SceneObject placementPlane
+    - // @input bool useWorldQuery = true
+    - '// @input vec4 gridColor = {0.75,0.85,0.9,0.35} {"widget":"color"}'
+    - // @input Asset.Material baseMaterial

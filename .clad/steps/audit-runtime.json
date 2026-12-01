@@ -1,0 +1,21 @@
+{
+  "step": "audit-runtime",
+  "status": "blocked",
+  "errors": [
+    "Headless Preview is not running the lens. At 11:28:15-21, the preview-interaction helper installed Packages/AiPreviewAgentInteract.lspkg, Leaf.lspkg and Bitmoji 3D.lsc. The TypeScript compile at 11:28:18 failed inside AiPreviewAgentInteract.lspkg because Leaf.lspkg had not finished importing (TS2307 'Cannot find module Leaf.lspkg/...', TS2339 'Hand.makeGesture/indexTip/setPosition/hide'). The lens then reset at 11:28:21.683 with 'Some assets are not ready for preview or a script failed to compile: TypeScript is not compiled'. No recompile has happened since (checked at 11:32).",
+    "As a result, every runtime read timed out after retries (sceneRoots, ZZProbe filter, CaptureRuntimeViewTool, timeouts 5-20 s). Runtime structure, placement and render could not be measured. This is a harness/tooling state, not a defect in the CPR Coach build. Fix: run RecompileTypeScriptTool now that Leaf.lspkg has imported, then re-run audit-runtime. I did not recompile because of the read-only / no-recompile instruction."
+  ],
+  "deviations": [
+    "Scene on disk: Assets/Scene.scene mtime 11:26:36, after bootstrap-ui (11:24:22) and within bootstrap-scripts (project_saved:true, 11:27:17). It contains every authored root: CprCoachRoot, CprCoachMain, CprCoachUI, PlacementController, AudioController, PlacementPlane, ChestAnchor, ChestMarker, ChestTarget, BeatRings. It also has ThemeManager _theme: System3. Verified by grep.",
+    "Edit-scene checks via scene-graphql (edit scope, no preview needed): root order is ThemeManager (first), Camera Object, Lighting, InteractionKit, CprCoachRoot, AiPreviewAgent Handler. There is exactly 1 ThemeManager and 0 ZZProbe_* objects among 136 scene objects.",
+    "'AiPreviewAgent Handler' root exists in the live edit scene but not in Assets/Scene.scene. It is the preview-interaction tooling helper, not build debris. If anything calls Project.save() later, it will be persisted into the shipped scene. The orchestrator should remove it, or confirm it is intended, before the final save.",
+    "Packages Leaf.lspkg, Bitmoji 3D.lsc, AiPreviewAgentInteract.lspkg and AiPreviewAgentInspect.lspkg were added to Packages/ by preview tooling after bootstrap. They are untracked in git and are not part of the experience.",
+    "Unverified (lens not running): runtime placement and visibility of the UI surfaces, PlacementPlane and ChestAnchor visuals; runtime log cleanliness after the icon fix (the orchestrator reported it clean before 11:28); coplanar panels (relying on bootstrap-scripts overlaps:[]). No meshes by design, so no mesh size checks apply. On-tap spawn-ins (beat rings, chest target) are not measured here and belong to the orchestrator play-through.",
+    "audit-static issues[] was empty. Nothing here contradicts it."
+  ],
+  "retries": 3,
+  "issues": [],
+  "runtime_log_status": "errors",
+  "scene_saved": true,
+  "debris_found": []
+}

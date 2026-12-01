@@ -1,0 +1,50 @@
+- !<AssetImportMetadata/9c226a5c-cb29-465d-9875-d8029b1a98bc>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 7a05bab6-8712-4a9a-9061-efeef1f47dc2
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 7a05bab6-8712-4a9a-9061-efeef1f47dc2
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 03ba6b9b-d589-4b03-9252-bbb13d24241b
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/03ba6b9b-d589-4b03-9252-bbb13d24241b>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: e7d644c4-1fd8-4cba-b06c-f7f6e809be82
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    innerSize: false
+    scoreCard: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - scoreCard: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      innerSize: !<Vec2> {x: 30.000000, y: 20.000000}
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input SceneObject scoreCard
+    - '// @input vec2 innerSize = {30,20} {"hint":"Frame inner size (cm)"}'

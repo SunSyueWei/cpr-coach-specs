@@ -1,0 +1,41 @@
+{
+  "step": "ui",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "UIKitHelpers.ts copied: header stamps UIKit 4.0.0 / IK 4.0.0 / LS 5.25 (line-level stamp, no build number); installed UIKit 4.0.0, IK 4.0.0, active LS 5.25.1.26112106. Imports confirmed by a real recompile (succeeded).",
+    "Start and Stop are bare UIKit Buttons on their roots (no Frame) so a Frame's grab/interaction volume does not intercept rays near the chest target; plan said container=frame.",
+    "Icons rendered as ElementContent.leadingIcon instead of helper addIcon (no ImageMaterial.mat in project); arrow icon keeps theme default white tint (no public icon tint setter).",
+    "Live stat values use Title1 (~1.85 cm em at 85 cm), slightly under the 2 cm target.",
+    "ScoreCard Frame sits on child 'ScoreFrame' under the ScoreCard root so one root toggle hides backing+content.",
+    "Runtime/preview not verified here: UI roots are created by bootstrap-ui; depth separation applied by construction (helper contentHost/Z lifts). Needs visual confirmation after bootstrap."
+  ],
+  "retries": 0,
+  "modules": [
+    {"path": "Assets/Scripts/CprCoachSetupUI.ts", "class_name": "CprCoachSetupUI",
+     "roots": ["SetupPlacementPanel", "SetupStartButton"],
+     "inputs": ["setupPlacementPanel: SceneObject (@allowUndefined, else found by exact name)", "setupStartButton: SceneObject (@allowUndefined, else found by exact name)", "placementInnerSize: vec2=(26,8)", "startButtonSize: vec2=(9,4.5)"],
+     "public_methods": ["setPlacementVisible(visible: boolean): void", "setPlaced(placed: boolean): void", "setStartVisible(visible: boolean): void", "placeStart(worldPos: vec3, faceToward: vec3): void", "isPlacementVisible(): boolean", "isStartVisible(): boolean"],
+     "events": ["onStartPressed: PublicApi<void>"],
+     "notes": "placeStart worldPos is the final Start root world position (caller adds anchor offset). Initial: placement ON, Start OFF."},
+    {"path": "Assets/Scripts/CprCoachHudUI.ts", "class_name": "CprCoachHudUI",
+     "roots": ["HudStatsPanel", "HudStopButton", "HudSwitchRescuerPopup", "HudOffViewArrow"],
+     "inputs": ["hudStatsPanel, hudStopButton, hudSwitchRescuerPopup, hudOffViewArrow, cameraObject: SceneObject (@allowUndefined; name-search fallback, camera fallback = object named 'Camera')", "statsOffset=(16,13,0)", "stopOffset=(16,30,0)", "popupOffset=(0,12,4)", "statsInnerSize=(16,12)", "popupInnerSize=(17,7)", "stopButtonSize=(9,4.5)"],
+     "public_methods": ["placeAroundTarget(targetWorldPos: vec3, faceToward: vec3): void", "setHudVisible(visible: boolean): void", "setRate(bpm: number): void", "setCount(count: number): void", "setElapsed(seconds: number): void", "setSwitchRescuerVisible(visible: boolean): void", "setArrow(visible: boolean, worldPos: vec3, angleDeg: number): void", "isHudVisible(): boolean", "isSwitchRescuerVisible(): boolean", "isArrowVisible(): boolean (added)"],
+     "events": ["onStopPressed: PublicApi<void>"],
+     "notes": "placeAroundTarget applies world offsets to targetWorldPos. setHudVisible(false) also hides popup+arrow. Popup auto-hide timer is owned by Main. All roots start OFF."},
+    {"path": "Assets/Scripts/CprCoachScoreCardUI.ts", "class_name": "CprCoachScoreCardUI",
+     "roots": ["ScoreCard"],
+     "inputs": ["scoreCard: SceneObject (@allowUndefined; name-search fallback)", "innerSize: vec2=(30,20)"],
+     "public_methods": ["showScoreCard(data: {avgRateBpm: number, count: number, elapsedSec: number}, worldPos: vec3, faceToward: vec3): void", "hideScoreCard(): void", "isScoreCardVisible(): boolean", "getScoreText(): string (added; rate/count/time lines joined by newline)"],
+     "events": [],
+     "notes": "Starts OFF."}
+  ],
+  "helpers": ["Assets/Scripts/UIKitHelpers.ts"],
+  "icons_used": ["Assets/Icons/touch_app.png", "Assets/Icons/play_arrow.png", "Assets/Icons/favorite.png", "Assets/Icons/tag.png", "Assets/Icons/timer.png", "Assets/Icons/straighten.png", "Assets/Icons/stop_circle.png", "Assets/Icons/swap_horiz.png", "Assets/Icons/arrow_downward.png", "Assets/Icons/trophy.png"],
+  "text_only_fallbacks": [],
+  "ui_packages": {
+    "UIKit": {"installed_version": "4.0.0", "contract": "references/uikit-4.0.md", "imports_verified": true},
+    "InteractionKit": {"installed_version": "4.0.0"}
+  }
+}

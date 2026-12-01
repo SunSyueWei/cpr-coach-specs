@@ -5,6 +5,7 @@
     - !<own> 00000000-0000-0065-0000-000000000064
     - !<own> 0005641c-028d-459a-0000-000000014b4d
     - !<own> f5d74682-203a-4970-81ea-9fa7b88c96bb
+    - !<own> 77e00b75-14fa-4387-bc67-a0dd4af68e07
   layers: !<Layers/267ee9a7-aff2-4f9d-9a49-f71214747d03>
     userLayers:
       - id: 1
@@ -192,6 +193,23 @@
     - !<own> 276368e3-f687-4cc6-947d-24de3a78c9af
   Components:
     []
+- !<ScriptComponent/041447d6-5822-4067-8962-a9331cf9ec3f>
+  PrefabRemaps:
+    []
+  Name: CprCoachScoreCardUI
+  Enabled: true
+  ScriptAsset: !<reference> 7a05bab6-8712-4a9a-9061-efeef1f47dc2
+  ScriptInputsDefault:
+    innerSize: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      scoreCard: !<reference.SceneObject> 507d8448-5596-4657-a944-c260ac540837
+      innerSize: !<Vec2> {x: 30.000000, y: 20.000000}
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/0451d993-a1f7-464e-9b69-32c0d9af8ed7>
   PrefabRemaps:
     []
@@ -301,6 +319,23 @@
     - !<own> 05147ea1-cb6b-4629-9484-199a4aa4d92a
   Components:
     []
+- !<SceneObject/0ab30fc1-c625-4785-9e67-bb4ae4c61b2d>
+  PrefabRemaps:
+    []
+  Name: ChestAnchor
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -7.000000, y: -22.000000, z: -85.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 84480c21-3a55-423c-85ce-86902941f0ef
+    - !<own> f3bce262-a3ba-4b9d-a6b4-b1d760cc0ef1
+    - !<own> fdc9da45-ebed-43ad-89e6-2a3b53948f15
+  Components:
+    - !<own> ee3dfe6b-c53f-4bac-9108-9b0b31cf4ca4
 - !<SceneObject/0c355300-e635-47c1-a8c3-5ddef30b8824>
   PrefabRemaps:
     []
@@ -324,6 +359,21 @@
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 3.166730, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
+- !<SceneObject/0d04f220-95fc-4489-9a89-6b1d14d4607d>
+  PrefabRemaps:
+    []
+  Name: HudSwitchRescuerPopup
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -7.000000, y: -10.000000, z: -81.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
@@ -448,6 +498,54 @@
     []
   Components:
     []
+- !<AudioComponent/19f91b2c-269d-4400-a75d-8190cc9d66d1>
+  PrefabRemaps:
+    []
+  Name: Audio
+  Enabled: true
+  AudioTrack: !<reference> 49580c84-a199-4d6a-b8bc-9b44daa34e54
+  EnableAutoplayLoop: false
+  Volume: 1.000000
+  EnableMixToSnap: false
+  RecordVolume: 1.000000
+  EnableSpatialAudio: false
+  EnableDistanceEffect: false
+  CurveType: Logarithm
+  MinDistance: 0.000000
+  MaxDistance: 100.000000
+  EnableDirectivityEffect: false
+  EnablePositionEffect: false
+- !<ScriptComponent/1defab31-da1c-434a-bd1b-cc3ee2c11074>
+  PrefabRemaps:
+    []
+  Name: CprCoachHudUI
+  Enabled: true
+  ScriptAsset: !<reference> e2acdbc8-33e0-4f20-b6fd-0136959d7592
+  ScriptInputsDefault:
+    statsOffset: true
+    stopOffset: true
+    popupOffset: true
+    statsInnerSize: true
+    popupInnerSize: true
+    stopButtonSize: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      hudStatsPanel: !<reference.SceneObject> 3baabaa9-c5e0-49a7-8317-7dafc73f0083
+      hudStopButton: !<reference.SceneObject> c384c7b6-ade9-4efd-a90d-25f0390c514a
+      hudSwitchRescuerPopup: !<reference.SceneObject> 0d04f220-95fc-4489-9a89-6b1d14d4607d
+      hudOffViewArrow: !<reference.SceneObject> 85375617-62b5-4575-a875-476afe7bfa4e
+      cameraObject: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
+      statsOffset: !<Vec3> {x: 16.000000, y: 13.000000, z: 0.000000}
+      stopOffset: !<Vec3> {x: 16.000000, y: 30.000000, z: 0.000000}
+      popupOffset: !<Vec3> {x: 0.000000, y: 12.000000, z: 4.000000}
+      statsInnerSize: !<Vec2> {x: 16.000000, y: 12.000000}
+      popupInnerSize: !<Vec2> {x: 17.000000, y: 7.000000}
+      stopButtonSize: !<Vec2> {x: 9.000000, y: 4.500000}
+  ScriptTypes:
+    "":
+      {}
 - !<RenderMeshVisual/1f969daa-5809-4500-b314-98d91ccba131>
   PrefabRemaps:
     []
@@ -761,6 +859,21 @@
     - !<own> 54130007-65c1-48d3-b9df-0866d8112e01
   Components:
     []
+- !<SceneObject/3baabaa9-c5e0-49a7-8317-7dafc73f0083>
+  PrefabRemaps:
+    []
+  Name: HudStatsPanel
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 9.000000, y: -9.000000, z: -85.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<SceneObject/3de2c7ea-1525-465a-9056-68565a4014a7>
   PrefabRemaps:
     []
@@ -836,6 +949,25 @@
     - !<own> 9eeb9f24-5cbc-47c2-83e9-12feb9eb69a6
   Components:
     []
+- !<ScriptComponent/46c6b6ba-8548-4bba-bb57-50739d76f464>
+  PrefabRemaps:
+    []
+  Name: CprCoachBeatController
+  Enabled: true
+  ScriptAsset: !<reference> 902b064a-9961-47c5-b6d1-c0d89b016999
+  ScriptInputsDefault:
+    ringMaxDiameterCm: true
+    ringColor: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      ringMaxDiameterCm: !<float> 20.000000
+      ringColor: !<Vec4> {x: 1.000000, y: 0.600000, z: 0.600000, w: 1.000000}
+      baseMaterial: !<reference.Material> db48f134-0375-49b7-af28-54484c86a638
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/46ea93d6-d161-4453-9064-6ac11e1d6523>
   PrefabRemaps:
     []
@@ -881,6 +1013,21 @@
     []
   Components:
     - !<own> 5f153ad7-2baa-4fd9-a298-0dcfad86da3b
+- !<SceneObject/507d8448-5596-4657-a944-c260ac540837>
+  PrefabRemaps:
+    []
+  Name: ScoreCard
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: -15.000000, z: -80.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<SceneObject/52ecefe4-5642-445a-ad16-52ce818076bc>
   PrefabRemaps:
     []
@@ -924,6 +1071,41 @@
     HasSegmentScaleCompensation: false
   Children:
     - !<own> bf2095b6-c6f8-48c8-b840-e0a6cec0dc99
+  Components:
+    []
+- !<SceneObject/5c77124a-683c-456d-915d-fbf32a5aba1a>
+  PrefabRemaps:
+    []
+  Name: AudioController
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> dc5006ac-2040-4bb1-9ad5-0dde8c51d49f
+    - !<own> a9cf9500-a9a1-4d94-b603-2fd96a60523b
+    - !<own> 19f91b2c-269d-4400-a75d-8190cc9d66d1
+    - !<own> bd00ba12-60d5-4ecb-b8de-d9754c263132
+    - !<own> bdd4d16b-6b3f-4aba-a3cc-689ca81038d8
+    - !<own> b38bb81f-4e71-47c1-b152-ae4a797ada4b
+- !<SceneObject/5e6c21fe-ef47-4831-af27-d2c6ce66ad27>
+  PrefabRemaps:
+    []
+  Name: PlacementPlane
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: -22.000000, z: -85.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
   Components:
     []
 - !<ScriptComponent/5f153ad7-2baa-4fd9-a298-0dcfad86da3b>
@@ -974,6 +1156,26 @@
   ScriptTypes:
     "":
       {}
+- !<ScriptComponent/62bd0280-b5de-49b0-9e78-b6d9792e28a8>
+  PrefabRemaps:
+    []
+  Name: CprCoachSetupUI
+  Enabled: true
+  ScriptAsset: !<reference> 6be74f3b-1148-4141-951d-828741b0c7e7
+  ScriptInputsDefault:
+    placementInnerSize: true
+    startButtonSize: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      setupPlacementPanel: !<reference.SceneObject> afb2d0b7-d944-4480-8cc8-686d650451f1
+      setupStartButton: !<reference.SceneObject> 68534ccf-72b6-4d4b-9f90-33b494c657f6
+      placementInnerSize: !<Vec2> {x: 26.000000, y: 8.000000}
+      startButtonSize: !<Vec2> {x: 9.000000, y: 4.500000}
+  ScriptTypes:
+    "":
+      {}
 - !<ScriptComponent/64f27597-c99d-4c59-8a08-05459cc2258d>
   PrefabRemaps:
     []
@@ -1011,6 +1213,44 @@
     - !<own> 80574bd1-697b-4bb5-b9ce-13b340146d82
   Components:
     - !<own> ccf4d3bc-d3c2-4580-b9c5-62f164ef7eef
+- !<SceneObject/68534ccf-72b6-4d4b-9f90-33b494c657f6>
+  PrefabRemaps:
+    []
+  Name: SetupStartButton
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 9.000000, y: -9.000000, z: -85.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
+- !<SceneObject/68771bbd-b2da-4716-822f-7befdb305ca0>
+  PrefabRemaps:
+    []
+  Name: CprCoachUI
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> afb2d0b7-d944-4480-8cc8-686d650451f1
+    - !<own> 68534ccf-72b6-4d4b-9f90-33b494c657f6
+    - !<own> 3baabaa9-c5e0-49a7-8317-7dafc73f0083
+    - !<own> c384c7b6-ade9-4efd-a90d-25f0390c514a
+    - !<own> 0d04f220-95fc-4489-9a89-6b1d14d4607d
+    - !<own> 85375617-62b5-4575-a875-476afe7bfa4e
+    - !<own> 507d8448-5596-4657-a944-c260ac540837
+  Components:
+    - !<own> 62bd0280-b5de-49b0-9e78-b6d9792e28a8
+    - !<own> 1defab31-da1c-434a-bd1b-cc3ee2c11074
+    - !<own> 041447d6-5822-4067-8962-a9331cf9ec3f
 - !<SceneObject/6a7a67db-5675-49bb-8f31-ba0588e3cffc>
   PrefabRemaps:
     []
@@ -1041,6 +1281,26 @@
     - !<own> f0394c5d-4c44-4c65-a77c-e1c7e05ca905
   Components:
     []
+- !<ScriptComponent/6acc48cb-dee8-429f-b066-717514aa9e0c>
+  PrefabRemaps:
+    []
+  Name: CprCoachPlacementController
+  Enabled: true
+  ScriptAsset: !<reference> 86bbf73a-2ad9-4d1e-9020-a54d359d869a
+  ScriptInputsDefault:
+    useWorldQuery: true
+    gridColor: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      placementPlane: !<reference.SceneObject> 5e6c21fe-ef47-4831-af27-d2c6ce66ad27
+      useWorldQuery: true
+      gridColor: !<Vec4> {x: 0.750000, y: 0.850000, z: 0.900000, w: 0.350000}
+      baseMaterial: !<reference.Material> db48f134-0375-49b7-af28-54484c86a638
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/6ae8bf8e-a2cb-4898-a4da-25d119a01856>
   PrefabRemaps:
     []
@@ -1116,6 +1376,41 @@
     - !<own> 879ce45b-bd5e-40ff-a3fe-d821523427e4
   Components:
     - !<own> 64f27597-c99d-4c59-8a08-05459cc2258d
+- !<ScriptComponent/74d08286-fad6-4282-96eb-9ca9849aaeff>
+  PrefabRemaps:
+    []
+  Name: CprCoachMain
+  Enabled: true
+  ScriptAsset: !<reference> d87a1565-1230-4e86-aacb-5c4ddda0cd06
+  ScriptInputsDefault:
+    debugColliders: true
+    bpm: true
+    cycleLength: true
+    maxCycles: true
+    rateWindow: true
+    reminderSec: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      debugColliders: false
+      bpm: !<float> 110.000000
+      cycleLength: !<float> 10.000000
+      maxCycles: !<float> 3.000000
+      rateWindow: !<float> 5.000000
+      reminderSec: !<float> 3.000000
+      placement: !<MappingBased.AssignableType_1> 6acc48cb-dee8-429f-b066-717514aa9e0c
+      chestVisuals: !<MappingBased.AssignableType_2> ee3dfe6b-c53f-4bac-9108-9b0b31cf4ca4
+      beat: !<MappingBased.AssignableType_3> 46c6b6ba-8548-4bba-bb57-50739d76f464
+      audio: !<MappingBased.AssignableType_4> dc5006ac-2040-4bb1-9ad5-0dde8c51d49f
+      setupUI: !<MappingBased.AssignableType_5> 62bd0280-b5de-49b0-9e78-b6d9792e28a8
+      hudUI: !<MappingBased.AssignableType_6> 1defab31-da1c-434a-bd1b-cc3ee2c11074
+      scoreCardUI: !<MappingBased.AssignableType_7> 041447d6-5822-4067-8962-a9331cf9ec3f
+      chestAnchor: !<reference.SceneObject> 0ab30fc1-c625-4785-9e67-bb4ae4c61b2d
+      cameraObject: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/74d13517-1dbf-42e6-b536-27afc4909c65>
   PrefabRemaps:
     []
@@ -1176,6 +1471,25 @@
     []
   Components:
     - !<own> c8e031d3-a8a1-468a-a419-427f8556de4c
+- !<SceneObject/77e00b75-14fa-4387-bc67-a0dd4af68e07>
+  PrefabRemaps:
+    []
+  Name: CprCoachRoot
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 68771bbd-b2da-4716-822f-7befdb305ca0
+    - !<own> 9f28f27a-1794-42bd-a718-a0bead1b9571
+    - !<own> 5c77124a-683c-456d-915d-fbf32a5aba1a
+    - !<own> 5e6c21fe-ef47-4831-af27-d2c6ce66ad27
+    - !<own> 0ab30fc1-c625-4785-9e67-bb4ae4c61b2d
+  Components:
+    - !<own> 74d08286-fad6-4282-96eb-9ca9849aaeff
 - !<SceneObject/7aa85bd8-d423-42cd-b190-473711e94929>
   PrefabRemaps:
     []
@@ -1313,6 +1627,36 @@
     HasSegmentScaleCompensation: false
   Children:
     - !<own> 08e3cc22-f2e1-49fb-9ddc-145fe6547ce3
+  Components:
+    []
+- !<SceneObject/84480c21-3a55-423c-85ce-86902941f0ef>
+  PrefabRemaps:
+    []
+  Name: ChestMarker
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
+- !<SceneObject/85375617-62b5-4575-a875-476afe7bfa4e>
+  PrefabRemaps:
+    []
+  Name: HudOffViewArrow
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: -20.000000, z: -60.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
   Components:
     []
 - !<SceneObject/859e1ef3-3021-4825-8626-f1dc323b9252>
@@ -1524,6 +1868,21 @@
     - !<own> 46ea93d6-d161-4453-9064-6ac11e1d6523
   Components:
     []
+- !<SceneObject/9f28f27a-1794-42bd-a718-a0bead1b9571>
+  PrefabRemaps:
+    []
+  Name: PlacementController
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 6acc48cb-dee8-429f-b066-717514aa9e0c
 - !<SceneObject/a4b1ce71-4840-4493-bc52-58f3c13933e1>
   PrefabRemaps:
     []
@@ -1648,6 +2007,23 @@
     []
   Components:
     - !<own> 11c4bb09-7c38-4023-9802-74f9f28709a9
+- !<AudioComponent/a9cf9500-a9a1-4d94-b603-2fd96a60523b>
+  PrefabRemaps:
+    []
+  Name: Audio
+  Enabled: true
+  AudioTrack: !<reference> 28567f22-191f-4d04-bd0a-16482d6c0b7d
+  EnableAutoplayLoop: false
+  Volume: 1.000000
+  EnableMixToSnap: false
+  RecordVolume: 1.000000
+  EnableSpatialAudio: false
+  EnableDistanceEffect: false
+  CurveType: Logarithm
+  MinDistance: 0.000000
+  MaxDistance: 100.000000
+  EnableDirectivityEffect: false
+  EnablePositionEffect: false
 - !<SceneObject/abfa4c71-3560-46f0-9471-90e212f21185>
   PrefabRemaps:
     []
@@ -1661,6 +2037,21 @@
     HasSegmentScaleCompensation: false
   Children:
     - !<own> f6687ab7-52ac-408d-a892-8a9559125450
+  Components:
+    []
+- !<SceneObject/afb2d0b7-d944-4480-8cc8-686d650451f1>
+  PrefabRemaps:
+    []
+  Name: SetupPlacementPanel
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 10.000000, z: -100.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
   Components:
     []
 - !<SceneObject/b22d97e6-4c06-4135-af29-d26adb2b9d86>
@@ -1678,6 +2069,23 @@
     - !<own> 3de2c7ea-1525-465a-9056-68565a4014a7
   Components:
     []
+- !<AudioComponent/b38bb81f-4e71-47c1-b152-ae4a797ada4b>
+  PrefabRemaps:
+    []
+  Name: Audio
+  Enabled: true
+  AudioTrack: !<reference> 7edb7199-a73b-4b9d-8aa7-ec3564543796
+  EnableAutoplayLoop: false
+  Volume: 1.000000
+  EnableMixToSnap: false
+  RecordVolume: 1.000000
+  EnableSpatialAudio: false
+  EnableDistanceEffect: false
+  CurveType: Logarithm
+  MinDistance: 0.000000
+  MaxDistance: 100.000000
+  EnableDirectivityEffect: false
+  EnablePositionEffect: false
 - !<SceneObject/b463be13-dddb-4b36-a3dd-c344bd3d8ef5>
   PrefabRemaps:
     []
@@ -1828,6 +2236,40 @@
     - !<own> fe93d992-1114-4f1f-8bef-0a0bbd75747d
   Components:
     []
+- !<AudioComponent/bd00ba12-60d5-4ecb-b8de-d9754c263132>
+  PrefabRemaps:
+    []
+  Name: Audio
+  Enabled: true
+  AudioTrack: !<reference> 40f78c24-e8b8-4a23-aa7e-eb751146a4d2
+  EnableAutoplayLoop: false
+  Volume: 1.000000
+  EnableMixToSnap: false
+  RecordVolume: 1.000000
+  EnableSpatialAudio: false
+  EnableDistanceEffect: false
+  CurveType: Logarithm
+  MinDistance: 0.000000
+  MaxDistance: 100.000000
+  EnableDirectivityEffect: false
+  EnablePositionEffect: false
+- !<AudioComponent/bdd4d16b-6b3f-4aba-a3cc-689ca81038d8>
+  PrefabRemaps:
+    []
+  Name: Audio
+  Enabled: true
+  AudioTrack: !<reference> 92fadfec-450b-4a26-a7ec-089a6c4646ff
+  EnableAutoplayLoop: false
+  Volume: 1.000000
+  EnableMixToSnap: false
+  RecordVolume: 1.000000
+  EnableSpatialAudio: false
+  EnableDistanceEffect: false
+  CurveType: Logarithm
+  MinDistance: 0.000000
+  MaxDistance: 100.000000
+  EnableDirectivityEffect: false
+  EnablePositionEffect: false
 - !<SceneObject/bf2095b6-c6f8-48c8-b840-e0a6cec0dc99>
   PrefabRemaps:
     []
@@ -1836,6 +2278,21 @@
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 3.549800, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
+- !<SceneObject/c384c7b6-ade9-4efd-a90d-25f0390c514a>
+  PrefabRemaps:
+    []
+  Name: HudStopButton
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 9.000000, y: 8.000000, z: -85.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
@@ -2096,6 +2553,29 @@
     - !<own> f74a6bbb-4fba-4d8b-9b4e-64dd1c3e9ac3
   Components:
     []
+- !<ScriptComponent/dc5006ac-2040-4bb1-9ad5-0dde8c51d49f>
+  PrefabRemaps:
+    []
+  Name: CprCoachAudioController
+  Enabled: true
+  ScriptAsset: !<reference> 43823949-b405-4afb-815b-b4f235be4a70
+  ScriptInputsDefault:
+    beatVolume: true
+    sfxVolume: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      beatVolume: 0.800000
+      sfxVolume: 0.600000
+      beatAudio: !<reference.AudioComponent> a9cf9500-a9a1-4d94-b603-2fd96a60523b
+      tapAudio: !<reference.AudioComponent> 19f91b2c-269d-4400-a75d-8190cc9d66d1
+      clickAudio: !<reference.AudioComponent> bd00ba12-60d5-4ecb-b8de-d9754c263132
+      chimeAudio: !<reference.AudioComponent> bdd4d16b-6b3f-4aba-a3cc-689ca81038d8
+      completeAudio: !<reference.AudioComponent> b38bb81f-4e71-47c1-b152-ae4a797ada4b
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/dcc36a33-e23d-48f3-8e96-f9c9fd3cd030>
   PrefabRemaps:
     []
@@ -2254,6 +2734,31 @@
     Fingers_length: 0.000000
     Thumb_inflate: 0.000000
     Thumb_length: 0.000000
+- !<ScriptComponent/ee3dfe6b-c53f-4bac-9108-9b0b31cf4ca4>
+  PrefabRemaps:
+    []
+  Name: CprCoachChestVisuals
+  Enabled: true
+  ScriptAsset: !<reference> f3c317b6-d5ed-44a3-a72d-6e5e07f4c3b2
+  ScriptInputsDefault:
+    markerSizeCm: true
+    targetDiameterCm: true
+    outlineColor: true
+    targetColor: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      markerSizeCm: !<Vec2> {x: 35.000000, y: 50.000000}
+      targetDiameterCm: !<float> 9.000000
+      outlineColor: !<Vec4> {x: 0.600000, y: 0.950000, z: 1.000000, w: 1.000000}
+      targetColor: !<Vec4> {x: 1.000000, y: 0.550000, z: 0.550000, w: 1.000000}
+      baseMaterial: !<reference.Material> db48f134-0375-49b7-af28-54484c86a638
+      chestMarker: !<reference.SceneObject> 84480c21-3a55-423c-85ce-86902941f0ef
+      chestTarget: !<reference.SceneObject> f3bce262-a3ba-4b9d-a6b4-b1d760cc0ef1
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/f0394c5d-4c44-4c65-a77c-e1c7e05ca905>
   PrefabRemaps:
     []
@@ -2285,6 +2790,21 @@
   Components:
     - !<own> d3e2fbc5-8795-4913-9af6-c8626f8e6d9c
     - !<own> 275aeb4d-77ac-4b1b-811e-907652542110
+- !<SceneObject/f3bce262-a3ba-4b9d-a6b4-b1d760cc0ef1>
+  PrefabRemaps:
+    []
+  Name: ChestTarget
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.300000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<SceneObject/f5d74682-203a-4970-81ea-9fa7b88c96bb>
   PrefabRemaps:
     - 0847d2bb-a13f-4c4a-a404-169f67308f6f: d4da8107-4c33-4f45-469e-e20df6a6ac7e
@@ -2379,6 +2899,21 @@
     - !<own> 2dae2a27-8ce6-466a-8bff-622195c1b3a8
   Components:
     []
+- !<SceneObject/fdc9da45-ebed-43ad-89e6-2a3b53948f15>
+  PrefabRemaps:
+    []
+  Name: BeatRings
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.500000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 46c6b6ba-8548-4bba-bb57-50739d76f464
 - !<SceneObject/fe93d992-1114-4f1f-8bef-0a0bbd75747d>
   PrefabRemaps:
     []

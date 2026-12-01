@@ -1,0 +1,77 @@
+- !<AssetImportMetadata/fde8ac76-beba-4d86-a32a-85ae32e957e3>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> e2acdbc8-33e0-4f20-b6fd-0136959d7592
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> e2acdbc8-33e0-4f20-b6fd-0136959d7592
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> d56a6098-dd53-4d9a-9166-e8fbe376fca4
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/d56a6098-dd53-4d9a-9166-e8fbe376fca4>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 0db90a8f-6e90-45c8-b8d8-5bcf46727f88
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    cameraObject: false
+    hudOffViewArrow: false
+    hudStatsPanel: false
+    hudStopButton: false
+    hudSwitchRescuerPopup: false
+    popupInnerSize: false
+    popupOffset: false
+    statsInnerSize: false
+    statsOffset: false
+    stopButtonSize: false
+    stopOffset: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - hudStatsPanel: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      hudStopButton: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      hudSwitchRescuerPopup: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      hudOffViewArrow: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      cameraObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      statsOffset: !<Vec3> {x: 16.000000, y: 13.000000, z: 0.000000}
+      stopOffset: !<Vec3> {x: 16.000000, y: 30.000000, z: 0.000000}
+      popupOffset: !<Vec3> {x: 0.000000, y: 12.000000, z: 4.000000}
+      statsInnerSize: !<Vec2> {x: 16.000000, y: 12.000000}
+      popupInnerSize: !<Vec2> {x: 17.000000, y: 7.000000}
+      stopButtonSize: !<Vec2> {x: 9.000000, y: 4.500000}
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input SceneObject hudStatsPanel
+    - // @input SceneObject hudStopButton
+    - // @input SceneObject hudSwitchRescuerPopup
+    - // @input SceneObject hudOffViewArrow
+    - // @input SceneObject cameraObject
+    - "// @input vec3 statsOffset = {16,13,0}"
+    - "// @input vec3 stopOffset = {16,30,0}"
+    - "// @input vec3 popupOffset = {0,12,4}"
+    - "// @input vec2 statsInnerSize = {16,12}"
+    - "// @input vec2 popupInnerSize = {17,7}"
+    - "// @input vec2 stopButtonSize = {9,4.5}"

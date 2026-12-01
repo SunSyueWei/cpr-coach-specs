@@ -1,0 +1,53 @@
+- !<AssetImportMetadata/1a93b725-25fa-453d-9e03-56d212bbc048>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 902b064a-9961-47c5-b6d1-c0d89b016999
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 902b064a-9961-47c5-b6d1-c0d89b016999
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 610490b4-f6cf-43c6-b458-07b52f32cea8
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/610490b4-f6cf-43c6-b458-07b52f32cea8>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: ad7ef305-2973-492b-a039-5c0ea8507c7b
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    baseMaterial: false
+    ringColor: false
+    ringMaxDiameterCm: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - ringMaxDiameterCm: !<float> 20.000000
+      ringColor: !<Vec4> {x: 1.000000, y: 0.600000, z: 0.600000, w: 1.000000}
+      baseMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input float ringMaxDiameterCm = 20 {"widget":"slider", "min":10, "max":30, "step":1}'
+    - '// @input vec4 ringColor = {1,0.6,0.6,1} {"widget":"color"}'
+    - // @input Asset.Material baseMaterial

@@ -1,0 +1,86 @@
+{
+  "step": "scripts",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "Beat ring mesh is built by CprCoachBeatController on BeatRings (not by ChestVisuals) so the two files have no cross-dependency.",
+    "Beat click is played by Main on beat.onBeat -> audio.playBeat(); BeatController has no audio reference.",
+    "AudioController uses 5 bootstrap-authored AudioComponents (@inputs, per exposure plan) instead of requireAsset; it sets LowLatency + volume in OnStart.",
+    "Procedural visuals need one shared Unlit material: bootstrap must create Assets/Materials/CprCoachUnlit.mat (Unlit, blend Normal or Add, two-sided). Each visual clones it and tints the clone. Without it the marker, target, rings and grid do not render (scripts print an error).",
+    "ChestVisuals' onAwake hide (enabled=false) was removed after a lifecycle warning; Main sets the initial IDLE visibility in its OnStart.",
+    "Main passes the ChestAnchor world position (not the target) to hudUI.placeAroundTarget, because the HUD offsets (16,13,0)/(16,30,0)/(0,12,4) are anchor-relative in the plan.",
+    "setArrow angleDeg: 0 = arrow points down, positive = counter-clockwise (matches CprCoachHudUI's roll convention).",
+    "UI reconcile: every call matches .clad/steps/ui.json. ui added isArrowVisible() and getScoreText(); Main does not use them yet.",
+    "verify warn kept: UIKitHelpers.ts is over 400 lines. That file belongs to the ui step.",
+    "No unit test for CprCoachState; the rate maths (10 taps 545 ms apart = about 110 bpm) is covered by LEAF scenario DC2 only.",
+    "Runtime not run (RunAndCollectLogsTool): scene objects and inputs are not wired until bootstrap-scripts."
+  ],
+  "retries": 1,
+  "scripts": [
+    {"path": "Assets/Scripts/CprCoachMain.ts", "role": "entry", "inputs": [
+      {"name": "debugColliders", "type": "boolean"}, {"name": "bpm", "type": "number"}, {"name": "cycleLength", "type": "number"},
+      {"name": "maxCycles", "type": "number"}, {"name": "rateWindow", "type": "number"}, {"name": "reminderSec", "type": "number"},
+      {"name": "placement", "type": "CprCoachPlacementController"}, {"name": "chestVisuals", "type": "CprCoachChestVisuals"},
+      {"name": "beat", "type": "CprCoachBeatController"}, {"name": "audio", "type": "CprCoachAudioController"},
+      {"name": "setupUI", "type": "CprCoachSetupUI"}, {"name": "hudUI", "type": "CprCoachHudUI"}, {"name": "scoreCardUI", "type": "CprCoachScoreCardUI"},
+      {"name": "chestAnchor", "type": "SceneObject"}, {"name": "cameraObject", "type": "SceneObject"}]},
+    {"path": "Assets/Scripts/CprCoachState.ts", "role": "state (plain TS)", "inputs": []},
+    {"path": "Assets/Scripts/CprCoachSceneContracts.ts", "role": "constants", "inputs": []},
+    {"path": "Assets/Scripts/CprCoachPlacementController.ts", "role": "controller", "inputs": [
+      {"name": "placementPlane", "type": "SceneObject"}, {"name": "useWorldQuery", "type": "boolean"}, {"name": "gridColor", "type": "vec4"}, {"name": "baseMaterial", "type": "Material"}]},
+    {"path": "Assets/Scripts/CprCoachChestVisuals.ts", "role": "controller", "inputs": [
+      {"name": "markerSizeCm", "type": "vec2"}, {"name": "targetDiameterCm", "type": "number"}, {"name": "outlineColor", "type": "vec4"},
+      {"name": "targetColor", "type": "vec4"}, {"name": "baseMaterial", "type": "Material"}, {"name": "chestMarker", "type": "SceneObject"}, {"name": "chestTarget", "type": "SceneObject"}]},
+    {"path": "Assets/Scripts/CprCoachBeatController.ts", "role": "controller", "inputs": [
+      {"name": "ringMaxDiameterCm", "type": "number"}, {"name": "ringColor", "type": "vec4"}, {"name": "baseMaterial", "type": "Material"}]},
+    {"path": "Assets/Scripts/CprCoachAudioController.ts", "role": "audio", "inputs": [
+      {"name": "beatVolume", "type": "number"}, {"name": "sfxVolume", "type": "number"}, {"name": "beatAudio", "type": "AudioComponent"},
+      {"name": "tapAudio", "type": "AudioComponent"}, {"name": "clickAudio", "type": "AudioComponent"}, {"name": "chimeAudio", "type": "AudioComponent"}, {"name": "completeAudio", "type": "AudioComponent"}]}
+  ],
+  "recompile_status": "ok",
+  "lifecycle_gate": "passed",
+  "fanout": {"files_total": 7, "files_delegated": 5, "spawn_messages": 1, "inline_files": ["CprCoachSceneContracts.ts", "CprCoachMain.ts"]},
+  "animation_gated": [],
+  "aabb_applied": false,
+  "wiring_manifest": {
+    "materials_to_create": [{"path": "Assets/Materials/CprCoachUnlit.mat", "type": "Unlit", "two_sided": true, "base_color": [1, 1, 1, 1]}],
+    "hierarchy_note": "CprCoachRoot at world origin, identity, unit scale, top of hierarchy. PlacementPlane and ChestAnchor are its children, so local position = world position and the debugColliders walker reaches them.",
+    "attach": [
+      {"script": "Assets/Scripts/CprCoachMain.ts", "target": "CprCoachRoot"},
+      {"script": "Assets/Scripts/CprCoachPlacementController.ts", "target": "CprCoachRoot", "create_child": "PlacementController"},
+      {"script": "Assets/Scripts/CprCoachAudioController.ts", "target": "CprCoachRoot", "create_child": "AudioController"},
+      {"script": "Assets/Scripts/CprCoachChestVisuals.ts", "target": "ChestAnchor", "create_if_missing": {"parent": "CprCoachRoot", "local_position_cm": [-7, -22, -85]}},
+      {"script": "Assets/Scripts/CprCoachBeatController.ts", "target": "BeatRings", "create_if_missing": {"parent": "ChestAnchor", "local_position_cm": [0, 0.5, 0]}}
+    ],
+    "create_objects": [
+      {"name": "PlacementPlane", "parent": "CprCoachRoot", "local_position_cm": [0, -22, -85], "note": "empty; the script adds the collider, Interactable and grid"},
+      {"name": "ChestMarker", "parent": "ChestAnchor", "local_position_cm": [0, 0, 0]},
+      {"name": "ChestTarget", "parent": "ChestAnchor", "local_position_cm": [0, 0.3, 0], "note": "empty; the script adds the collider, Interactable and disc"}
+    ],
+    "audio_components": [
+      {"host": "AudioController", "input": "beatAudio", "track": "Assets/GeneratedSFX/BeatClick.wav"},
+      {"host": "AudioController", "input": "tapAudio", "track": "Assets/GeneratedSFX/CompressionTap.wav"},
+      {"host": "AudioController", "input": "clickAudio", "track": "Assets/GeneratedSFX/ButtonClick.wav"},
+      {"host": "AudioController", "input": "chimeAudio", "track": "Assets/GeneratedSFX/SwitchRescuerChime.wav"},
+      {"host": "AudioController", "input": "completeAudio", "track": "Assets/GeneratedSFX/SessionComplete.wav"}
+    ],
+    "wires": [
+      {"script": "CprCoachMain", "input": "placement", "target": "PlacementController:CprCoachPlacementController"},
+      {"script": "CprCoachMain", "input": "chestVisuals", "target": "ChestAnchor:CprCoachChestVisuals"},
+      {"script": "CprCoachMain", "input": "beat", "target": "BeatRings:CprCoachBeatController"},
+      {"script": "CprCoachMain", "input": "audio", "target": "AudioController:CprCoachAudioController"},
+      {"script": "CprCoachMain", "input": "setupUI", "target": "CprCoachSetupUI component (bootstrap-ui host)"},
+      {"script": "CprCoachMain", "input": "hudUI", "target": "CprCoachHudUI component (bootstrap-ui host)"},
+      {"script": "CprCoachMain", "input": "scoreCardUI", "target": "CprCoachScoreCardUI component (bootstrap-ui host)"},
+      {"script": "CprCoachMain", "input": "chestAnchor", "target": "ChestAnchor"},
+      {"script": "CprCoachMain", "input": "cameraObject", "target": "Camera Object"},
+      {"script": "CprCoachPlacementController", "input": "placementPlane", "target": "PlacementPlane"},
+      {"script": "CprCoachPlacementController", "input": "baseMaterial", "target": "Assets/Materials/CprCoachUnlit.mat"},
+      {"script": "CprCoachChestVisuals", "input": "chestMarker", "target": "ChestMarker"},
+      {"script": "CprCoachChestVisuals", "input": "chestTarget", "target": "ChestTarget"},
+      {"script": "CprCoachChestVisuals", "input": "baseMaterial", "target": "Assets/Materials/CprCoachUnlit.mat"},
+      {"script": "CprCoachBeatController", "input": "baseMaterial", "target": "Assets/Materials/CprCoachUnlit.mat"}
+    ],
+    "explicit_defaults": []
+  }
+}

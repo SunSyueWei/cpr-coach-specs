@@ -1,0 +1,17 @@
+{
+  "step": "audit-static",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "requireAsset lint: 1 resolves (CprCoachScoreCardUI.ts -> ../Icons/trophy.png). The second regex match (UIKitHelpers.ts:557 ../Materials/ImageMaterial.mat) is inside a doc comment, not code; no module calls addIcon, so no issue.",
+    "Hard Rule 3: non-UI hits are only in UIKitHelpers.ts (UIKit imports, Component.Text in dynamicText). It is the shared UI helper module, byte-identical to specs-build-ui/references/UIKitHelpers.ts, and is imported only by *UI.ts modules. Treated as UI-layer code, not a violation. Main and the controllers have 0 hits.",
+    "File-size lint: UIKitHelpers.ts has 831 lines. It is a vendored skill snapshot (identical to the skill copy), so exempt like Packages/. All authored scripts are 282 lines or fewer.",
+    "Hand-rolled UI (RenderMeshVisual/Collider/Text/setLocalPosition) in *UI.ts: 0 matches. Theme-private writes: 0. BackPlate: 0. Hand-made close buttons: none (Frames are fixed or passive; no Close/X buttons).",
+    "No music planned; the music .play(-1) check does not apply. SFX are played through 5 bootstrap-wired AudioComponent @inputs (CprCoachAudioController), not requireAsset. Names are referenced in CprCoachSceneContracts.ts. Wiring is verified by audit-runtime.",
+    "Assets/Materials/CprCoachUnlit.mat is absent, as expected: bootstrap-scripts is still creating it. It is consumed through baseMaterial @inputs, not requireAsset, so this is pending, not a defect.",
+    "Manifest<->disk: 5/5 sfx, 10/10 icons, 3/3 ui_modules, 8/8 scripts are on disk. Icons: all 10 are referenced by a UI module. trophy and stop_circle replace emoji_events and stop on purpose. No meshes, by design.",
+    "Exposure: every @input is read at least once. Main has 6 tunables and HudUI has 6, both within the cap. No claimed-but-unwired exposure comments."
+  ],
+  "retries": 0,
+  "issues": []
+}

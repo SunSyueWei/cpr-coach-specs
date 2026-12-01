@@ -1,0 +1,23 @@
+import {scenariosIndex} from "Leaf.lspkg/Scenarios/decorator/ScenarioIndexDecorator"
+import {ScenarioMetadata} from "Leaf.lspkg/Scenarios/scenario/ScenarioMetadata"
+import {
+  DC1StartShowsTargetAndBeat,
+  DC2RateAndCount,
+  DC3SwitchRescuerReminder,
+  DC4StopShowsScoreCard,
+  DC4bCycleEndShowsScoreCard,
+  DC5BeforeStartOnlySetup,
+} from "./CprCoachLeafScenarios"
+
+@component
+export class LeafIndex extends BaseScriptComponent {
+  @scenariosIndex
+  static scenariosIndex: ScenarioMetadata[] = [
+    {id: "dc1-start-target-beat", typename: DC1StartShowsTargetAndBeat.getTypeName()},
+    {id: "dc2-rate-count", typename: DC2RateAndCount.getTypeName()},
+    {id: "dc3-switch-rescuer", typename: DC3SwitchRescuerReminder.getTypeName()},
+    {id: "dc4-stop-score-card", typename: DC4StopShowsScoreCard.getTypeName()},
+    {id: "dc4b-cycle-end-score-card", typename: DC4bCycleEndShowsScoreCard.getTypeName()},
+    {id: "dc5-before-start", typename: DC5BeforeStartOnlySetup.getTypeName()},
+  ]
+}
