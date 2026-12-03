@@ -14,7 +14,7 @@ import {
   obj,
   TextRole
 } from "./UIKitHelpers"
-import {rateBand} from "./CprCoachState"
+import {rateBand, LONG_PAUSE_SEC} from "./CprCoachState"
 
 const VIEW_DISTANCE_CM = 80
 const GREEN = new vec4(0.55, 1, 0.6, 1)
@@ -30,7 +30,15 @@ const NOTES = {
   fast: "Slow down a little - aim for 100-120 per minute"
 }
 
-type ScoreData = {avgRateBpm: number; count: number; elapsedSec: number}
+// A long hands-off pause outranks the pace note: the fix is "fewer pauses", not "push faster".
+function noteFor(avgRateBpm: number, longestPauseSec: number): string {
+  if (longestPauseSec >= LONG_PAUSE_SEC) {
+    return `Long pause (${Math.round(longestPauseSec)} s) - keep pauses under ${LONG_PAUSE_SEC} s`
+  }
+  return NOTES[rateBand(avgRateBpm)]
+}
+
+type ScoreData = {avgRateBpm: number; count: number; elapsedSec: number; longestPauseSec?: number}
 
 function pad2(n: number): string {
   return n < 10 ? "0" + n : "" + n
@@ -61,6 +69,7 @@ export class CprCoachScoreCardUI extends BaseScriptComponent {
   private timeText: Text | null = null
   private noteText: Text | null = null
   private avgRate = 0
+  private longestPause = 0
   private lines: string[] = ["Average rate: -- bpm", "Compressions: 0", "Time: 0:00"]
 
   onAwake(): void {
@@ -91,10 +100,11 @@ export class CprCoachScoreCardUI extends BaseScriptComponent {
     print("[CprCoachScoreCardUI] ready")
   }
 
-  showScoreCard(data: {avgRateBpm: number; count: number; elapsedSec: number}, worldPos: vec3, faceToward: vec3): void {
+  showScoreCard(data: ScoreData, worldPos: vec3, faceToward: vec3): void {
     if (!this.root) return
     this.lines = this.format(data)
     this.avgRate = data.avgRateBpm
+    this.longestPause = data.longestPauseSec || 0
     this.applyLines()
     const t = this.root.getTransform()
     t.setWorldPosition(worldPos)
@@ -133,7 +143,7 @@ export class CprCoachScoreCardUI extends BaseScriptComponent {
     if (this.timeText) this.timeText.text = this.lines[2]
     const band = rateBand(this.avgRate)
     if (this.rateText) this.rateText.textFill.color = band === "good" ? GREEN : band === "none" ? LIGHT : AMBER
-    if (this.noteText) this.noteText.text = NOTES[band]
+    if (this.noteText) this.noteText.text = noteFor(this.avgRate, this.longestPause)
   }
 
   private text(parent: SceneObject, value: string, role: TextRole, w: number, h: number, color: vec4): Text {

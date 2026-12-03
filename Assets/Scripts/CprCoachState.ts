@@ -64,6 +64,13 @@ export class CprCoachState {
     return this.rateOver(0, this.stamps.length - 1);
   }
 
+  // Longest gap between two compressions (s); 0 if fewer than 2 compressions.
+  getLongestPauseSec(): number {
+    let longest = 0;
+    for (let i = 1; i < this.stamps.length; i++) longest = Math.max(longest, this.stamps[i] - this.stamps[i - 1]);
+    return longest;
+  }
+
   getElapsedSec(nowSec: number): number {
     if (this.startTime < 0) return 0;
     return (this.endTime >= 0 ? this.endTime : nowSec) - this.startTime;
@@ -73,13 +80,26 @@ export class CprCoachState {
     return this.startTime;
   }
 
-  // Beats per minute across stamps[first..last]; 0 if fewer than 2 stamps or zero span.
+  // Compressions per minute across stamps[first..last], skipping pauses (gaps > PAUSE_GAP_SEC)
+  // so a hands-off pause is not reported as "too slow"; 0 if no countable interval.
   private rateOver(first: number, last: number): number {
     if (first < 0 || last - first < 1) return 0;
-    const span = this.stamps[last] - this.stamps[first];
-    return span > 0 ? ((last - first) * 60) / span : 0;
+    let n = 0;
+    let span = 0;
+    for (let i = first + 1; i <= last; i++) {
+      const gap = this.stamps[i] - this.stamps[i - 1];
+      if (gap > PAUSE_GAP_SEC) continue;
+      n++;
+      span += gap;
+    }
+    return span > 0 ? (n * 60) / span : 0;
   }
 }
+
+// A gap this long is a pause, not a slow compression (100/min = 0.6 s per compression).
+export const PAUSE_GAP_SEC = 2;
+// Pauses for rescue breaths should stay under 10 s (devpost/cpr-content-sources.md).
+export const LONG_PAUSE_SEC = 10;
 
 // Coached target band (AHA 100–120 compressions/min). 0 = no rate yet.
 export type RateBand = "none" | "slow" | "good" | "fast";

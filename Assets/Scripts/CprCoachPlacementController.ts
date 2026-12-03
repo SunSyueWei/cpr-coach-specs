@@ -96,7 +96,8 @@ export class CprCoachPlacementController extends BaseScriptComponent {
       const dir = it.direction
       if (!start || !dir) continue
       this.hitSession.hitTest(start, start.add(dir.uniformScale(WQ_RAY_LEN)), (hit) => {
-        if (hit && hit.normal.y > 0.7 && this.enabledFlag) this.emit(hit.position)
+        // Keep the real surface height (floor or table); only the plane stand-in snaps to planeY.
+        if (hit && hit.normal.y > 0.7 && this.enabledFlag) this.onPlacedEvent.invoke(hit.position)
       })
     }
   }

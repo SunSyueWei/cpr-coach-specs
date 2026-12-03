@@ -30,7 +30,9 @@ export class CprCoachMain extends BaseScriptComponent {
 
 
   @input @widget(new SliderWidget(100, 120, 1)) bpm: number = 110
-  @input @widget(new SliderWidget(1, 30, 1)) cycleLength: number = 10
+  // Preview-shortened switch-rescuer cycle. Real CPR swaps compressors about every 2 minutes
+  // (about 5 cycles of 30 compressions + 2 breaths), not after every 30 compressions.
+  @input @hint("Compressions per preview cycle (stands in for the ~2-minute switch interval)") @widget(new SliderWidget(1, 30, 1)) cycleLength: number = 10
   @input @hint("0 = only Stop ends the session") @widget(new SliderWidget(0, 10, 1)) maxCycles: number = 3
   @input @widget(new SliderWidget(2, 10, 1)) rateWindow: number = 5
   @input @widget(new SliderWidget(1, 6, 0.5)) reminderSec: number = 3
@@ -218,6 +220,7 @@ export class CprCoachMain extends BaseScriptComponent {
         avgRateBpm: Math.round(this.state.getAverageRateBpm()),
         count: this.state.getCount(),
         elapsedSec: this.state.getElapsedSec(now),
+        longestPauseSec: this.state.getLongestPauseSec(),
       },
       cardPos,
       camPos
