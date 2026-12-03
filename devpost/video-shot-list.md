@@ -1,6 +1,6 @@
 # CPR Coach — demo video shot list (under 3 minutes)
 
-> **Differences from the public video and current build (2026-12-03).** This is the plan the public video was shot from. Two lines below use wording that was later corrected (see `devpost/cpr-content-sources.md`): "mid-sternum" (shot 3) should read "center of the chest, lower half of the breastbone", and "standing in for 30" (shot 7) should read "standing in for the real swap about every 2 minutes". For a re-shoot, the score card now also flags pauses of 10 s or more.
+> **Differences from the public video and current build (2026-12-03).** This is the plan the public video was shot from. Two lines below use wording that was later corrected (see `devpost/cpr-content-sources.md`): "mid-sternum" (shot 3) should read "center of the chest, lower half of the breastbone", and "standing in for 30" (shot 7) should read "standing in for the real swap about every 2 minutes". "Hands stay in the work" (shot 6) and "it leaves your hands free" (shot 9) overstate the build: every step, including each compression, is a pinch. Say "you pinch to start, count each compression, and stop; the guidance stays on the chest" instead. For a re-shoot, the score card now also flags pauses of 10 s or more.
 
 Record in Lens Studio Interactive Preview (Device: SPECS 27). Use WASD to move, Q/E for height, right-drag or Shift to look. Clicking is a pinch. No glasses required. Keep the total cut under 2:50. Narration in English.
 

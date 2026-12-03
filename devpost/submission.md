@@ -2,11 +2,11 @@
 
 Copy the sections below into the Learn AR with SPECS Devpost form. Official materials are English only. This is a draft for review; do not submit until you are ready.
 
-> **Differences from the public video (recorded before the 2026-12-03 content polish).** The video may say the switch-rescuer reminder stands in for "30 compressions" and call the target "mid-sternum". This draft follows the checked guidance instead: compressors swap about every 2 minutes, and the target is the center of the chest (lower half of the breastbone). The pause note on the score card is newer than the video. Sources: `devpost/cpr-content-sources.md`.
+> **Differences from the public video (recorded before the 2026-12-03 content polish).** The video may say the switch-rescuer reminder stands in for "30 compressions" and call the target "mid-sternum". This draft follows the checked guidance instead: compressors swap about every 2 minutes, and the target is the center of the chest (lower half of the breastbone). The pause note on the score card is newer than the video. If the video calls the Lens "hands-free", read it as "pinch-driven": you pinch to place, start, count each compression, and stop. Sources: `devpost/cpr-content-sources.md`.
 
 **Project name:** CPR Coach
 
-**Tagline:** A hands-free CPR coach that lives on the chest, at real size, in your space.
+**Tagline:** A CPR practice coach that lives on the chest, at real size, in your space. You pinch to place it, start, count each compression, and stop.
 
 **Built with (tags):** clad, leaf, lens-studio, lens-studio-mcp, specs, interaction-kit, ui-kit, typescript, claude-code
 
@@ -42,7 +42,7 @@ Runtime audit was blocked once by a TypeScript compile race while the LEAF plugi
 
 ## Accomplishments that I'm proud of
 
-A complete onboarding-to-score-card loop is in the scene at real-world scale, with five done criteria covered by LEAF and all six preview scenarios passing after polish. The design is deliberately quiet before Start, hands-free during the cycle, and honest about what the preview cannot sense. The rate band is defined once and used both on the chest HUD and on the score card, including a coaching note that still makes no medical claim.
+A complete onboarding-to-score-card loop is in the scene at real-world scale, with five done criteria covered by LEAF and all six preview scenarios passing after polish. The design is deliberately quiet before Start, runs on pinches during the cycle (each compression is a pinch on the target; nothing detects your hands pressing), and is honest about what the preview cannot sense. The rate band is defined once and used both on the chest HUD and on the score card, including a coaching note that still makes no medical claim.
 
 ## What I learned
 

@@ -4,7 +4,7 @@ status: approved
 
 # Design brief: CPR Coach
 
-> **Content corrections (2026-12-03).** This approved brief is kept in the learner's words. Where it differs from the checked guidance in `devpost/cpr-content-sources.md`, the guidance wins: (1) "mid-sternum" means the center of the chest, lower half of the breastbone; (2) the 5–6 cm depth is for adults (about 5 cm for children and 4 cm for infants); (3) "after 30 compressions" for the switch-rescuer reminder should read "about every 2 minutes (about 5 cycles of 30 compressions and 2 breaths)"; the preview's 10-compression cycle stands in for that interval. The public demo video was recorded before these corrections.
+> **Content corrections (2026-12-03).** This approved brief is kept in the learner's words. Where it differs from the checked guidance in `devpost/cpr-content-sources.md`, the guidance wins: (1) "mid-sternum" means the center of the chest, lower half of the breastbone; (2) the 5–6 cm depth is for adults (about 5 cm for children and 4 cm for infants); (3) "after 30 compressions" for the switch-rescuer reminder should read "about every 2 minutes (about 5 cycles of 30 compressions and 2 breaths)"; the preview's 10-compression cycle stands in for that interval; (4) "leaves the body free so both hands can keep compressing" and "Hands stay on the chest" describe the design goal, not the build: the build has no hand tracking for compressions, and you pinch to place the marker, press Start, count each compression (a pinch on the target), and press Stop. The public demo video was recorded before these corrections.
 
 <!-- Filled in by plan-lens from the learner's interview. Use the learner's words. Mark any value they didn't choose as (default). -->
 
