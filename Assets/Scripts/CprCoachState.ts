@@ -38,6 +38,14 @@ export class CprCoachState {
     this.endTime = -1;
   }
 
+  // Back to "no session yet": count, rate and time read 0 (used by Practice again).
+  reset(): void {
+    this.stamps = [];
+    this.count = 0;
+    this.startTime = -1;
+    this.endTime = -1;
+  }
+
   endSession(nowSec: number): void {
     if (this.startTime >= 0 && this.endTime < 0) this.endTime = nowSec;
   }

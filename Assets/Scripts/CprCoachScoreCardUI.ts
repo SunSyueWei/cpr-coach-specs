@@ -1,9 +1,11 @@
 // CprCoachScoreCardUI — passive end-of-session score card (fixed Frame, no buttons).
 // Renders what showScoreCard() pushes; holds no domain state beyond the last pushed values.
 
+import Event, {PublicApi} from "InteractionKit.lspkg/Utils/Event"
 import {
   FlexAlign,
   FlexJustify,
+  addButton,
   addRowText,
   applyTextRole,
   contentHost,
@@ -17,6 +19,7 @@ import {
 import {rateBand, LONG_PAUSE_SEC} from "./CprCoachState"
 
 const VIEW_DISTANCE_CM = 80
+const BUTTON_ROW_CM = 5
 const GREEN = new vec4(0.55, 1, 0.6, 1)
 const AMBER = new vec4(1, 0.8, 0.4, 1)
 const CYAN = new vec4(0.6, 0.95, 1, 1)
@@ -63,6 +66,9 @@ export class CprCoachScoreCardUI extends BaseScriptComponent {
   @hint("Frame inner size (cm)")
   innerSize: vec2 = new vec2(30, 20)
 
+  private practiceAgainEvent = new Event<void>()
+  readonly onPracticeAgainPressed: PublicApi<void> = this.practiceAgainEvent.publicApi()
+
   private root: SceneObject | null = null
   private rateText: Text | null = null
   private countText: Text | null = null
@@ -87,7 +93,8 @@ export class CprCoachScoreCardUI extends BaseScriptComponent {
     }
 
     const w = this.innerSize.x > 0 ? this.innerSize.x : 30
-    const h = this.innerSize.y > 0 ? this.innerSize.y : 20
+    // Extra height for the Practice again button row.
+    const h = (this.innerSize.y > 0 ? this.innerSize.y : 20) + BUTTON_ROW_CM
     const panel = obj(this.root, "ScoreFrame")
     const frame = makeFixedFrame(panel)
     frame.onInitialized.add(() => {
@@ -164,6 +171,9 @@ export class CprCoachScoreCardUI extends BaseScriptComponent {
     this.countText = this.text(col, this.lines[1], "Title2", w, 3, CYAN)
     this.timeText = this.text(col, this.lines[2], "Title2", w, 3, CYAN)
     this.text(col, "Training stand-in - not medical certification", "Caption", w, 2, LIGHT)
+    addButton(col, "Practice again", 15, 4.5, () => this.practiceAgainEvent.invoke(), {
+      variant: {shape: "Capsule", style: "Primary"}
+    })
   }
 
   private resolveRoot(name: string): SceneObject | null {

@@ -7,6 +7,7 @@ import {DC4StopShowsScoreCard} from "./DC4StopShowsScoreCard"
 import {DC4bCycleEndShowsScoreCard} from "./DC4bCycleEndShowsScoreCard"
 import {DC5BeforeStartOnlySetup} from "./DC5BeforeStartOnlySetup"
 import {CaptureSwitchReminderHold} from "./CaptureSwitchReminderHold"
+import {DC6PracticeAgain} from "./DC6PracticeAgain"
 
 @component
 export class LeafIndex extends BaseScriptComponent {
@@ -19,5 +20,6 @@ export class LeafIndex extends BaseScriptComponent {
     {id: "dc4b-cycle-end-score-card", typename: DC4bCycleEndShowsScoreCard.getTypeName()},
     {id: "dc5-before-start", typename: DC5BeforeStartOnlySetup.getTypeName()},
     {id: "capture-switch-reminder-hold", typename: CaptureSwitchReminderHold.getTypeName()},
+    {id: "dc6-practice-again", typename: DC6PracticeAgain.getTypeName()},
   ]
 }

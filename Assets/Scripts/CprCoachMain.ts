@@ -74,6 +74,7 @@ export class CprCoachMain extends BaseScriptComponent {
     this.chestVisuals.onTargetPinched.add(() => this.compress())
     this.setupUI.onStartPressed.add(() => this.start())
     this.hudUI.onStopPressed.add(() => this.stop())
+    this.scoreCardUI.onPracticeAgainPressed.add(() => this.practiceAgain())
     this.beat.onBeat.add(() => this.audio.playBeat())
 
     // IDLE presentation: placement panel + PlacementPlane only.
@@ -226,6 +227,22 @@ export class CprCoachMain extends BaseScriptComponent {
       camPos
     )
     this.audio.playComplete()
+  }
+
+  // Score card -> back to PLACED: same chest spot, fresh count/time/rate, Start shown again.
+  practiceAgain(): void {
+    if (!this.started || this.state.getPhase() !== "SCORE") return
+    this.audio.playClick()
+    this.scoreCardUI.hideScoreCard()
+    this.state.reset()
+    this.cprStartTime = -1
+    this.targetShownTime = -1
+    this.chestVisuals.setMarkerVisible(true)
+    this.setupUI.setPlaced(true)
+    this.setupUI.setPlacementVisible(true)
+    this.setupUI.setStartVisible(true)
+    this.placement.setPlacementEnabled(true)
+    this.state.setPhase("PLACED")
   }
 
   // ---- Per-frame: elapsed clock, reminder timeout, off-view arrow ----
