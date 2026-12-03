@@ -81,7 +81,8 @@ export class CprCoachState {
   }
 
   // Compressions per minute across stamps[first..last], skipping pauses (gaps > PAUSE_GAP_SEC)
-  // so a hands-off pause is not reported as "too slow"; 0 if no countable interval.
+  // so a hands-off pause is not reported as "too slow". If every gap is a pause, the user is
+  // just very slow: fall back to the plain average so they see a low rate, not "--".
   private rateOver(first: number, last: number): number {
     if (first < 0 || last - first < 1) return 0;
     let n = 0;
@@ -91,6 +92,10 @@ export class CprCoachState {
       if (gap > PAUSE_GAP_SEC) continue;
       n++;
       span += gap;
+    }
+    if (n === 0) {
+      n = last - first;
+      span = this.stamps[last] - this.stamps[first];
     }
     return span > 0 ? (n * 60) / span : 0;
   }
