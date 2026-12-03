@@ -1,8 +1,8 @@
 # CPR Coach
 
-A SPECS (Spectacles) Lens that coaches CPR practice on a manikin or pillow. You pinch to place a life-size chest marker in your space. Start shows an 8–10 cm mid-sternum target and a 110 bpm beat (AHA range 100–120). Each pinch on the target is a compression. A panel beside the chest shows rate, count, and time. After a cycle you get a switch-rescuer reminder; at the end, a score card.
+A SPECS (Spectacles) Lens that coaches CPR practice on a manikin or pillow. You pinch to place a life-size chest marker in your space. Start shows an 8–10 cm target at the center of the chest (lower half of the breastbone) and a 110 bpm beat (guideline range 100–120 compressions per minute). Each pinch on the target is a compression. A panel beside the chest shows rate, count, and time. After a cycle you get a switch-rescuer reminder (a preview-shortened stand-in for swapping compressors about every 2 minutes); at the end, a score card.
 
-This is a training aid, not a medical device. It makes no certification claim. Depth and force are not sensed; the 5–6 cm depth cue is a labeled coached stand-in.
+This is a training aid, not a medical device. It makes no certification claim. Depth and force are not sensed; the adult 5–6 cm depth cue is a labeled coached stand-in. Every CPR number is traced to a public source in [`devpost/cpr-content-sources.md`](devpost/cpr-content-sources.md).
 
 Built for the [Learn AR with SPECS](https://learn-specs.devpost.com/) Devpost hackathon (Round 2) with the official `plan-lens` skill, Snap CLAD, and the Lens Studio MCP, in Lens Studio 5.25.1.
 
@@ -26,8 +26,8 @@ You do not need a Snap login to preview this Lens; meshes are procedural.
 1. Pinch the placement plane to drop the 35 × 50 cm chest marker.
 2. Pinch **Start**. The target and 110 bpm rings plus click should appear within about half a second.
 3. Pinch the chest target in time with the beat. The rate should land in 100–120 (green); outside that band it turns amber.
-4. After a preview-shortened cycle of 10 compressions (standing in for 30), a switch-rescuer reminder appears.
-5. Pinch **Stop**, or finish the last cycle, to hide the beat and see the score card (rate, count, time, coaching note, and the training-stand-in disclaimer).
+4. After a preview-shortened cycle of 10 compressions, a switch-rescuer reminder appears. In real CPR, compressors swap about every 2 minutes (about 5 cycles of 30 compressions and 2 breaths), not after every 30 compressions.
+5. Pinch **Stop**, or finish the last cycle, to hide the beat and see the score card (rate, count, time, coaching note, and the training-stand-in disclaimer). Gaps over 2 s count as pauses, not slow compressions; if any pause reached 10 s, the coaching note asks you to keep pauses under 10 s.
 
 ## Tests
 
@@ -42,7 +42,11 @@ LEAF scenarios live in `Assets/Tests/`, one file per done criterion, registered 
 | 4. Cycle end shows the score card | `dc4b-cycle-end-score-card` |
 | 5. Before Start: no beat, no score card | `dc5-before-start` |
 
-They are meant to be run **serially** in Lens Studio Preview through the Lens Studio MCP (`run_leaf_scenario`, not on-device unless a SPECS is connected). Two full preview rounds (before and after polish) passed 6/6 on 2026-12-01. See `devpost/build-report.md`.
+They are meant to be run **serially** in Lens Studio Preview through the Lens Studio MCP (`run_leaf_scenario`, not on-device unless a SPECS is connected). Two full preview rounds (before and after polish) passed 6/6 on 2026-12-01. See `devpost/build-report.md`. The 2026-12-03 content polish changed the score-card note and the rate math for pauses; the six scenarios have not been re-run since.
+
+`LeafIndex.ts` also registers a seventh entry, `capture-switch-reminder-hold`. It is a capture helper that holds the reminder on screen for a still image, not a done criterion, and it is not counted in the 6/6.
+
+The pure session logic (`Assets/Scripts/CprCoachState.ts`: rate band, pause-aware rate, longest pause, cycle and session end) has no Lens API dependency, so it can also be checked with plain Node (`node --experimental-strip-types`) outside Lens Studio.
 
 Before any **on-device** LEAF run, add this as the first line of `Assets/Tests/LeafIndex.ts`:
 
@@ -76,6 +80,8 @@ Public YouTube demo (1:51, under 3 minutes), including a screen recording of the
 
 [![CPR Coach demo](https://i.ytimg.com/vi/EIoqO9MZqEM/hqdefault.jpg)](https://youtu.be/EIoqO9MZqEM)
 
+**Differences from the public video (recorded before the 2026-12-03 content polish):** the video may describe the switch-rescuer reminder as coming after every 30 compressions and the target as "mid-sternum". The corrected guidance is to swap compressors about every 2 minutes and to press the center of the chest (lower half of the breastbone). The score card now also flags pauses of 10 s or more; the video does not show this.
+
 ## AI use and media credits
 
 This project was planned with the official Devpost Learn `plan-lens` skill pack (documents in `devpost/`) and built in Lens Studio through Snap CLAD and the Lens Studio MCP, with a coding agent (Claude Code). Official Lens Studio templates and the Spectacles Interaction Kit and UI Kit are used as permitted starter tools. No pre-existing project code was imported beyond those templates, kits, and the skill pack.
@@ -84,4 +90,4 @@ The contest demo video uses a Meta AI (Muse) synthesized voiceover. The music an
 
 ## License and medical disclaimer
 
-This project is a hackathon training prototype. It is not a medical device and does not certify CPR skill. Follow official CPR guidance from a qualified instructor or organization such as the AHA or Red Cross when you practice on a manikin or in a class.
+This project is a hackathon training prototype. It is not a medical device and does not certify CPR skill. Follow official CPR guidance from a qualified instructor or organization such as the AHA or Red Cross when you practice on a manikin or in a class. Practice on a manikin or pillow, never on a person. In a real emergency, check for a response, call your local emergency number (119 in Taiwan, 911 in the US, 112 in Europe), and get an AED as soon as possible.

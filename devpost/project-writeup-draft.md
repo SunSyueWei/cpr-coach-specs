@@ -1,5 +1,7 @@
 # CPR Coach
 
+> **Differences from the public video (recorded before the 2026-12-03 content polish).** The video may describe the switch reminder as "30 compressions" and the target as "mid-sternum". This draft uses the checked guidance: swap compressors about every 2 minutes; press the center of the chest (lower half of the breastbone). Sources: `devpost/cpr-content-sources.md`.
+
 When Parkinson’s patients freeze, a line on the floor can get them walking again. When someone starts CPR, the same idea applies in reverse: the guidance has to appear on the chest, at real size, and then get out of the way. CPR Coach is a SPECS Lens for a person kneeling beside a manikin or a pillow. It marks the compression point, plays a 110 bpm beat (AHA recommended range 100–120), counts compressions and time, reminds you to switch rescuers, and ends with a score card.
 
 ## Inspiration
@@ -9,10 +11,10 @@ Phone metronome apps pull your eyes and one hand off the patient. Tape on a mani
 ## What it does
 
 - **Place once.** Pinch to drop a life-size chest marker on a table or the floor in your space.
-- **Start.** A mid-sternum target (8–10 cm) appears on the marker and a 110 bpm visual ring plus click begins.
-- **Compress.** Each pinch on the target is a compression. The rate and count sit beside the chest, in view while you look down. A 5–6 cm depth range is coached as a labeled stand-in; the preview cannot sense force.
-- **Switch.** After a cycle (30 compressions in the real protocol; a shortened 10-compression cycle in preview) a reminder appears on or near the chest.
-- **Stop or finish.** The beat hides. A score card in front of you shows average rate, count, and time. The rate turns green inside 100–120 per minute and amber outside it, with a one-line note ("Great pace", "Push faster", "Slow down a little"). The live rate beside the chest uses the same colors.
+- **Start.** A target (8–10 cm) at the center of the chest (lower half of the breastbone) appears on the marker and a 110 bpm visual ring plus click begins.
+- **Compress.** Each pinch on the target is a compression. The rate and count sit beside the chest, in view while you look down. An adult 5–6 cm depth range is coached as a labeled stand-in; the preview cannot sense force.
+- **Switch.** After a cycle a reminder appears on or near the chest. Real CPR swaps compressors about every 2 minutes (roughly 5 cycles of 30 compressions and 2 breaths); the preview shortens this to a 10-compression cycle.
+- **Stop or finish.** The beat hides. A score card in front of you shows average rate, count, and time. The rate turns green inside 100–120 per minute and amber outside it, with a one-line note ("Great pace", "Push faster", "Slow down a little"). Gaps over 2 s count as pauses, not slow compressions, and a pause of 10 s or more gets its own note. The live rate beside the chest uses the same colors.
 
 Before Start, nothing but placement and Start is shown. That is deliberate: a cue that never turns off stops working.
 
@@ -40,4 +42,4 @@ Run the same LEAF scenarios on a SPECS device (they have only run in preview so 
 
 ## Built with
 
-clad, leaf, lens-studio, lens-studio-mcp, specs, interaction-kit, ui-kit, typescript
+clad, leaf, lens-studio, lens-studio-mcp, specs, interaction-kit, ui-kit, typescript, claude-code

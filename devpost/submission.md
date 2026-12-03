@@ -2,6 +2,8 @@
 
 Copy the sections below into the Learn AR with SPECS Devpost form. Official materials are English only. This is a draft for review; do not submit until you are ready.
 
+> **Differences from the public video (recorded before the 2026-12-03 content polish).** The video may say the switch-rescuer reminder stands in for "30 compressions" and call the target "mid-sternum". This draft follows the checked guidance instead: compressors swap about every 2 minutes, and the target is the center of the chest (lower half of the breastbone). The pause note on the score card is newer than the video. Sources: `devpost/cpr-content-sources.md`.
+
 **Project name:** CPR Coach
 
 **Tagline:** A hands-free CPR coach that lives on the chest, at real size, in your space.
@@ -18,13 +20,13 @@ Phone metronome apps pull your eyes and one hand off the patient. Tape on a mani
 
 ## What it does
 
-You pinch to place a life-size chest marker (about 35 × 50 cm, labeled as a stand-in) on a table or the floor in your space. Pinching Start shows an 8–10 cm mid-sternum target and starts a 110 bpm beat: pulsing rings plus an audible click (AHA recommended range 100–120).
+You pinch to place a life-size chest marker (about 35 × 50 cm, labeled as a stand-in) on a table or the floor in your space. Pinching Start shows an 8–10 cm target at the center of the chest (lower half of the breastbone) and starts a 110 bpm beat: pulsing rings plus an audible click (AHA recommended range 100–120 compressions per minute).
 
-Each pinch on the target counts as one compression. A panel beside the chest — not on your face — shows the live rate, the count, the elapsed time, and a 5–6 cm depth cue labeled as a coached stand-in (the preview cannot sense force). The live rate is green inside 100–120 per minute and amber outside it, so you can read it at a glance while you keep looking down.
+Each pinch on the target counts as one compression. A panel beside the chest — not on your face — shows the live rate, the count, the elapsed time, and an adult 5–6 cm depth cue labeled as a coached stand-in (the preview cannot sense force). The live rate is green inside 100–120 per minute and amber outside it, so you can read it at a glance while you keep looking down.
 
-After each cycle (30 compressions in the real protocol; a shortened 10-compression cycle in preview) a switch-rescuer reminder appears on or near the chest, with a chime. If the chest leaves the narrow SPECS field of view, an arrow points back to it.
+After each cycle a switch-rescuer reminder appears (real CPR swaps compressors about every 2 minutes, roughly 5 cycles of 30 compressions and 2 breaths; the preview shortens this to a 10-compression cycle). It appears on or near the chest, with a chime. If the chest leaves the narrow SPECS field of view, an arrow points back to it.
 
-Pinching Stop, or finishing the last cycle, hides the beat and shows a score card about 80 cm in front of you, slightly below eye level: average rate (same green/amber band), count, time, and a one-line coaching note such as “Great pace - inside 100-120 per minute.” The card also says “Training stand-in - not medical certification.” Before Start, nothing but placement and Start is shown. A cue that never turns off stops working.
+Pinching Stop, or finishing the last cycle, hides the beat and shows a score card about 80 cm in front of you, slightly below eye level: average rate (same green/amber band), count, time, and a one-line coaching note such as “Great pace - inside 100-120 per minute.” Gaps longer than 2 s count as pauses, not slow compressions, and a pause of 10 s or more gets its own note, because the fix is fewer pauses, not faster pushing. The card also says “Training stand-in - not medical certification.” Before Start, nothing but placement and Start is shown. A cue that never turns off stops working.
 
 ## How I built it
 
@@ -36,7 +38,7 @@ Preview cannot recognize a real chest, so placement uses a World Query hit or a 
 
 SPECS has a narrow field of view. A stats panel 15 cm off a centered chest can clip, so the layout keeps the target, rate panel, and Stop in the downward look. The additive display will not show dark fills reliably, so outlines and text stay light, and rate feedback uses bright green and amber rather than dark color chips.
 
-Runtime audit was blocked once by a TypeScript compile race while the LEAF plugin was importing, and LEAF itself presents a “Trust and Load” plugin-permission dialog that has to be accepted in the editor before automated tests can finish. UI Kit Frames also drew thin cyan edge handles on the score card; those affordances had to be suppressed so the end card would read as a product, not an editor widget.
+Runtime audit was blocked once by a TypeScript compile race while the LEAF plugin was importing, and LEAF itself presents a “Trust and Load” plugin-permission dialog that has to be accepted in the editor before automated tests can finish. Thin cyan lines also showed at the score card's edges. They turned out to be the chest-marker outline behind the card, so the marker now hides when the card appears and the end card reads as a product, not an editor widget.
 
 ## Accomplishments that I'm proud of
 
