@@ -17,7 +17,12 @@ import {
 
 const TEXT_NOT_PLACED = "Pinch a table or floor to place the chest (stand-in)"
 const TEXT_PLACED = "Chest placed - pinch Start"
+// Practice only; in a real emergency these come first (devpost/cpr-content-sources.md).
+const TEXT_SAFETY = "Real emergency? Check for a response, call 119/911, and send someone for an AED first."
+const SAFETY_HEIGHT_CM = 3
+const SAFETY_OFFSET_CM = 3.5 // below the status row's centre line
 const TEXT_COLOR = new vec4(1, 1, 1, 1)
+const SAFETY_COLOR = new vec4(1, 0.85, 0.5, 1) // light amber: readable on the additive display
 const VIEW_DISTANCE_CM = 85
 
 function findByName(name: string): SceneObject | null {
@@ -125,7 +130,8 @@ export class CprCoachSetupUI extends BaseScriptComponent {
     const frame = makeFixedFrame(root)
     frame.onInitialized.add(() => {
       frame.innerSize = new vec2(w, h)
-      const row = flexRow(contentHost(root), w, h, {gap: 1, padX: 1, justify: FlexJustify.Center, align: FlexAlign.Center})
+      const host = contentHost(root)
+      const row = flexRow(host, w, h, {gap: 1, padX: 1, justify: FlexJustify.Center, align: FlexAlign.Center})
       const iconCm = 3
       if (icon) {
         flexChild(row, {w: iconCm, h: iconCm}, (cell) => {
@@ -138,6 +144,13 @@ export class CprCoachSetupUI extends BaseScriptComponent {
       applyTextRole(t, "Headline2", VIEW_DISTANCE_CM)
       t.horizontalOverflow = HorizontalOverflow.Wrap
       this.statusText = t
+      // Safety line: a separate text below the status row (host has no FlexLayout, so we place it by hand).
+      const safety = dynamicText(host, TEXT_SAFETY, "Caption", w - 2, SAFETY_HEIGHT_CM, SAFETY_COLOR)
+      applyTextRole(safety, "Caption", VIEW_DISTANCE_CM)
+      safety.horizontalOverflow = HorizontalOverflow.Wrap
+      const st = safety.getSceneObject().getTransform()
+      const p = st.getLocalPosition()
+      st.setLocalPosition(new vec3(p.x, p.y - SAFETY_OFFSET_CM, p.z))
     })
   }
 }
