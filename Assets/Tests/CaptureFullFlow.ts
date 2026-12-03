@@ -17,7 +17,8 @@ export class CaptureFullFlow extends Scenario {
     await sleep(1500)
 
     await pinch(ix, "PlacementPlane")
-    mark("placed (119/AED hint visible)")
+    mark(`placed (119/AED hint) placementVisible=${coach().isPlacementVisible()}`)
+    expect(coach().isPlacementVisible()).toBe(true)
     await sleep(3000)
 
     await pinch(ix, "Btn-Start")
