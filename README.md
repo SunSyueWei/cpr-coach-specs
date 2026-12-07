@@ -73,14 +73,12 @@ Editor-helper packages such as Bitmoji 3D and AiPreview agents may appear locall
 
 ## Demo video
 
-Public YouTube demo (1:51, under 3 minutes), including a screen recording of the Lens Studio Preview:
+Public YouTube demo (0:59, under 3 minutes): "CPR Coach – AR CPR practice on Snap Spectacles (Lens Studio Preview demo)". It was recorded in Lens Studio Interactive Preview, with mouse clicks standing in for pinches:
 
-- Video: https://youtu.be/EIoqO9MZqEM
-- Thumbnail: https://i.ytimg.com/vi/EIoqO9MZqEM/hqdefault.jpg
+- Video: https://www.youtube.com/watch?v=4zRga6x8hmE
+- Thumbnail: https://i.ytimg.com/vi/4zRga6x8hmE/hqdefault.jpg
 
-[![CPR Coach demo](https://i.ytimg.com/vi/EIoqO9MZqEM/hqdefault.jpg)](https://youtu.be/EIoqO9MZqEM)
-
-**Differences from the public video (recorded before the 2026-12-03 content polish):** the video may describe the switch-rescuer reminder as coming after every 30 compressions and the target as "mid-sternum". The corrected guidance is to swap compressors about every 2 minutes and to press the center of the chest (lower half of the breastbone). The score card now also flags pauses of 10 s or more; the video does not show this.
+[![CPR Coach demo](https://i.ytimg.com/vi/4zRga6x8hmE/hqdefault.jpg)](https://www.youtube.com/watch?v=4zRga6x8hmE)
 
 ## AI use and media credits
 
