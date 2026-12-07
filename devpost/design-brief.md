@@ -4,7 +4,7 @@ status: approved
 
 # Design brief: CPR Coach
 
-> **Content corrections (2026-12-03).** This approved brief is kept in the learner's words. Where it differs from the checked guidance in `devpost/cpr-content-sources.md`, the guidance wins: (1) "mid-sternum" means the center of the chest, lower half of the breastbone; (2) the 5–6 cm depth is for adults (about 5 cm for children and 4 cm for infants); (3) "after 30 compressions" for the switch-rescuer reminder should read "about every 2 minutes (about 5 cycles of 30 compressions and 2 breaths)"; the preview's 10-compression cycle stands in for that interval; (4) "leaves the body free so both hands can keep compressing" and "Hands stay on the chest" describe the design goal, not the build: the build has no hand tracking for compressions, and you pinch to place the marker, press Start, count each compression (a pinch on the target), and press Stop. The public demo video was recorded before these corrections.
+> **Content corrections (2026-12-03).** This approved brief is kept in the learner's words. Where it differs from the checked guidance in `devpost/cpr-content-sources.md`, the guidance wins: (1) "mid-sternum" means the center of the chest, lower half of the breastbone; (2) the 5–6 cm depth is for adults (about 5 cm for children and 4 cm for infants); (3) "after 30 compressions" for the switch-rescuer reminder should read "about every 2 minutes (about 5 cycles of 30 compressions and 2 breaths)"; the preview's 10-compression cycle stands in for that interval; (4) "leaves the body free so both hands can keep compressing" and "Hands stay on the chest" describe the design goal, not the build: the build has no hand tracking for compressions, and you pinch to place the marker, press Start, count each compression (a pinch on the target), and press Stop.
 
 <!-- Filled in by plan-lens from the learner's interview. Use the learner's words. Mark any value they didn't choose as (default). -->
 
@@ -25,7 +25,7 @@ CPR Coach is a SPECS Lens that guides a person through CPR on a manikin or pillo
 ## Where things live
 - Where the user is looking during the main task: down at the chest, kneeling beside it, about 40–60 cm away.
 - Chest marker (stand-in): life-size chest marker placed by pinch on a table or the floor, about 35 x 50 cm (default), light outline so it shows on the additive display.
-- Chest target: an 8–10 cm circle on the placed marker, mid-sternum.
+- Chest target: an 8–10 cm circle on the placed marker, at the center of the chest (lower half of the breastbone).
 - Beat rings: on or around the chest, about 40–60 cm from the kneeling user, looking down. Rings pulse out to about 20 cm across on each beat (default).
 - Rate and count: beside the chest, not stuck to the face; in view while looking down at the task. Panel about 12 x 8 cm (default), about 15 cm to the side of the target (default), tilted to face the kneeling user, text at least 2 cm tall (default). Shows rate (bpm), compression count, elapsed time, and the 5–6 cm depth cue labeled as a coached range (stand-in).
 - Switch-rescuer reminder: on or near the chest, just above the target, about 15 x 6 cm (default).
