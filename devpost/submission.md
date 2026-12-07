@@ -2,7 +2,7 @@
 
 Copy the sections below into the Learn AR with SPECS Devpost form. Official materials are English only. This is a draft for review; do not submit until you are ready.
 
-> **Differences from the public video (recorded before the 2026-12-03 content polish).** The video may say the switch-rescuer reminder stands in for "30 compressions" and call the target "mid-sternum". This draft follows the checked guidance instead: compressors swap about every 2 minutes, and the target is the center of the chest (lower half of the breastbone). The pause note on the score card is newer than the video. If the video calls the Lens "hands-free", read it as "pinch-driven": you pinch to place, start, count each compression, and stop. Sources: `devpost/cpr-content-sources.md`.
+> **Content note (2026-12-03).** This draft follows the checked guidance: compressors swap about every 2 minutes, and the target is the center of the chest (lower half of the breastbone). Sources: `devpost/cpr-content-sources.md`.This draft follows the checked guidance instead: compressors swap about every 2 minutes, and the target is the center of the chest (lower half of the breastbone). The pause note on the score card is newer than the video. If the video calls the Lens "hands-free", read it as "pinch-driven": you pinch to place, start, count each compression, and stop. Sources: `devpost/cpr-content-sources.md`.
 
 **Project name:** CPR Coach
 
