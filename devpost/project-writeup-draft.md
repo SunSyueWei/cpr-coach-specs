@@ -1,6 +1,6 @@
 # CPR Coach
 
-> **Differences from the public video (recorded before the 2026-12-03 content polish).** The video may describe the switch reminder as "30 compressions" and the target as "mid-sternum". This draft uses the checked guidance: swap compressors about every 2 minutes; press the center of the chest (lower half of the breastbone). Sources: `devpost/cpr-content-sources.md`.
+> **Content note (2026-12-03).** This draft uses the checked guidance: swap compressors about every 2 minutes; press the center of the chest (lower half of the breastbone). Sources: `devpost/cpr-content-sources.md`.
 
 When Parkinson’s patients freeze, a line on the floor can get them walking again. When someone starts CPR, the same idea applies in reverse: the guidance has to appear on the chest, at real size, and then get out of the way. CPR Coach is a SPECS Lens for a person kneeling beside a manikin or a pillow. It marks the compression point, plays a 110 bpm beat (AHA recommended range 100–120), counts compressions and time, reminds you to switch rescuers, and ends with a score card.
 
